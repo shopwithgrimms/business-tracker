@@ -4002,36 +4002,49 @@ draw();
 (function(){
 const cfg=()=>db.pya||(db.pya={on:0,at:'',st:1});
 const trigIdx=()=>{const c=cfg();let i=db.statuses.indexOf(c.at);if(i<0)i=db.statuses.findIndex(x=>/awaiting.*fulfil/i.test(x));return i>=0?i:payIdx()};
+/* orders still on the way: at or past the trigger step, but not yet counted as paid in Money flow */
+const upIdx=()=>Math.max(payIdx(),trigIdx()+1);
+const sidx=o=>db.statuses.indexOf(o.status);
 const iso=o=>/^\d{4}-\d\d-\d\d$/.test(odate(o)||'')?odate(o):prToday();
+const reached=o=>{const ti=trigIdx(),n=sidx(o);for(let i=ti;i<=n&&i<db.statuses.length;i++){const d=(o.dates||{})[db.statuses[i]];if(/^\d{4}-\d\d-\d\d$/.test(d||''))return d}return iso(o)};
 const net=o=>Math.round((tot(o)-ofee(o)-(o.refund||0))*100)/100;
-window.poAutoRun=function(quiet){
+window.poAutoRun=function(quiet,only){
  const c=cfg(),L=poL();if(!c.on)return 0;
- db.pyx=db.pyx||[];let made=0,changed=false;const ti=trigIdx();
+ db.pyx=db.pyx||[];let made=0,changed=false;const ti=trigIdx(),up=upIdx();
  db.orders.forEach(o=>{
   const have=L.find(p=>p.ord===o.sku);
-  if(have){if(have.auto&&have.st<4){const a=net(o);if(a>0&&Math.abs(a-have.amt)>.004){have.amt=a;changed=true}}return}
-  if(o.archived||db.statuses.indexOf(o.status)<ti||db.pyx.includes(o.sku))return;
+  if(have){if(have.auto&&have.st<4){const a=net(o),sd=reached(o);
+    if(a>0&&Math.abs(a-have.amt)>.004){have.amt=a;changed=true}
+    if(have.st<3&&sd!==have.sale){have.sale=sd;have.d=have.d||[];have.d[0]=sd;changed=true}}return}
+  const i=sidx(o);
+  if(o.archived||i<ti||db.pyx.includes(o.sku))return;
+  if(i>=up&&o.sku!==only)return;   /* already counted as paid: do not make an old payout */
   const a=net(o);if(!(a>0))return;
-  const st=Math.min(3,Math.max(0,+c.st||0)),sale=iso(o),p={id:'PY-'+(db.seq.PY=(db.seq.PY||0)+1),d:[],pl:o.platform||Object.keys(db.fees)[0]||'',amt:a,sale:sale,ord:o.sku,st:st,dep:null,note:'Added automatically',auto:1};
+  let st=Math.min(3,Math.max(0,+c.st||0));if(i>=payIdx())st=Math.max(st,3);
+  const sale=reached(o),p={id:'PY-'+(db.seq.PY=(db.seq.PY||0)+1),d:[],pl:o.platform||Object.keys(db.fees)[0]||'',amt:a,sale:sale,ord:o.sku,st:st,dep:null,note:'Added automatically',auto:1};
   p.d[0]=sale;if(st>0)p.d[st]=prToday();
   L.push(p);db.pyx.push(o.sku);made++;changed=true});
  if(changed)save();
  if(made&&!quiet)toast(made+' payout'+(made>1?'s':'')+' added automatically');
  return made};
+const stale=()=>poL().filter(p=>p.auto&&p.st<=1&&(o=>o&&sidx(o)>=upIdx())(ord(p.ord)));
+window.poAutoClean=function(){const n=stale().length;if(!n)return;
+ sure('Remove '+n+' old automatic payout'+(n>1?'s':'')+'?','These payouts were added for orders that are already Fulfilled, so Money flow already counts that money as received. They will not come back. Your orders and money are not changed.','Remove',()=>{const ids=new Set(stale().map(p=>p.id));db.pyt=poL().filter(p=>!ids.has(p.id));save();vPay();toast('Removed '+ids.size+' old automatic payout'+(ids.size>1?'s':''))})};
 window.poAutoSet=function(k,v){const c=cfg();
- if(k==='on'){c.on=v?1:0;save();if(c.on){const n=poAutoRun(1);toast(n?n+' payout'+(n>1?'s':'')+' added for orders already at that step':'Automatic payouts are on')}else toast('Automatic payouts are off')}
+ if(k==='on'){c.on=v?1:0;save();if(c.on){const n=poAutoRun(1);toast(n?n+' payout'+(n>1?'s':'')+' added for orders on the way':'Automatic payouts are on')}else toast('Automatic payouts are off')}
  else{c[k]=k==='st'?+v:v;save()}
  vPay()};
-window.poAutoNow=function(){const c=cfg(),w=c.on;c.on=1;const n=poAutoRun(1);c.on=w;toast(n?n+' payout'+(n>1?'s':'')+' added':'Nothing to add. Every order at that step already has a payout.');vPay()};
-window.poAutoCard=function(){const c=cfg(),ti=trigIdx();
+window.poAutoNow=function(){const c=cfg(),w=c.on;c.on=1;const n=poAutoRun(1);c.on=w;toast(n?n+' payout'+(n>1?'s':'')+' added':'Nothing to add. Every order on the way already has a payout.');vPay()};
+window.poAutoCard=function(){const c=cfg(),ti=trigIdx(),sn=stale().length;
  return `<div class="card pad" style="margin-bottom:16px"><div class="row"><b style="flex:1">Automatic payouts</b><span class="b ${c.on?'ok':''}">${c.on?'On':'Off'}</span></div>
- <div class="mu" style="margin:6px 0 12px">Turn this on and a payout is added by itself when an order reaches the step you pick. The amount is what you get after fees and refunds, and it stays in sync with the order until it is in your bank. Payouts you already added by hand are never doubled.</div>
+ <div class="mu" style="margin:6px 0 12px">Turn this on and a payout is added by itself when an order reaches the step you pick. The amount is what you get after fees and refunds, and it stays in sync with the order until it is in your bank. Orders that are already ${esc(db.statuses[payIdx()]||'paid')} are skipped, because Money flow already counts them as received. Payouts you added by hand are never doubled.</div>
+ ${sn?`<div class="warn" style="margin-bottom:12px">${sn} automatic payout${sn>1?'s were':' was'} added for orders that are already paid. <button class="btn" style="margin-left:8px" onclick="poAutoClean()">Remove ${sn===1?'it':'them'}</button></div>`:''}
  <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><input type="checkbox" ${c.on?'checked':''} onchange="poAutoSet('on',this.checked)"> Create payouts automatically</label>
  <div class="two"><div><span class="fl">When an order reaches this step</span><select style="width:100%" onchange="poAutoSet('at',this.value)">${db.statuses.map((x,i)=>`<option ${i===ti?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
  <div><span class="fl">Start the payout at</span><select style="width:100%" onchange="poAutoSet('st',this.value)">${POS.slice(0,4).map((n,k)=>`<option value="${k}" ${k===(+c.st||0)?'selected':''}>${n}</option>`).join('')}</select></div></div>
- <div class="row" style="margin-top:12px"><button class="btn" onclick="poAutoNow()">Add payouts for orders already at that step</button></div>
- <div class="mu" style="font-size:12px;margin-top:8px">If you delete an automatic payout it will not come back for that order. Moving an order back a step does not remove its payout.</div></div>`};
-const _ss=setStatus;setStatus=function(){const r=_ss.apply(this,arguments);try{poAutoRun()}catch(e){}return r};
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="poAutoNow()">Add payouts for orders on the way</button></div>
+ <div class="mu" style="font-size:12px;margin-top:8px">The payout's date is the day the order reached that step, so the hold alert counts from then. If you delete an automatic payout it will not come back for that order. Moving an order back a step does not remove its payout.</div></div>`};
+const _ss=setStatus;setStatus=function(s){const r=_ss.apply(this,arguments);try{poAutoRun(0,s)}catch(e){}return r};
 const _so=saveO;saveO=function(){const r=_so.apply(this,arguments);try{poAutoRun()}catch(e){}return r};
 const _vp=vPay;vPay=function(){try{poAutoRun()}catch(e){}return _vp.apply(this,arguments)};
 })();
