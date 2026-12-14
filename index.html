@@ -546,9 +546,15 @@ body.stn-hide #stnRail{display:none}
 .sh-t{font-size:38px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;padding:8px 0 2px}.sh-cd{text-align:center;font-size:13px;color:var(--mu);min-height:18px;margin-bottom:8px;font-variant-numeric:tabular-nums}.sh-cd.sh-over{color:var(--ert);font-weight:600}
 #shPan select,#shPan input:not([type=checkbox]){width:100%;min-height:36px;border:1px solid var(--inp);background:var(--cd);color:var(--tx);border-radius:8px;padding:6px 10px;font:inherit;margin:0}.sh-now select{margin-top:6px}
 #shPan input:focus,#shPan select:focus{outline:2px solid var(--ring);outline-offset:1px}
-.sh-add{width:100%;margin-top:12px;border-style:dashed}.sh-lk{display:inline-block;margin-top:8px;font-size:13px}#sh-ex[hidden]{display:none}
+.sh-add{width:100%;margin-top:12px;border-style:dashed}.sh-lk{display:inline-block;margin-top:8px;font-size:13px}#sh-ex[hidden]{display:none}.sh-i.mn{flex-wrap:wrap}.sh-dots{font-size:20px;font-weight:700;letter-spacing:1px}.sh-menu{flex:0 0 100%;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:10px;background:var(--cd);overflow:hidden;margin:4px 0 8px}.sh-menu button{all:unset;box-sizing:border-box;padding:9px 12px;cursor:pointer;font-size:13px;border-top:1px solid var(--bd)}.sh-menu button:first-child{border-top:0}.sh-menu button:hover{background:var(--hv)}
 @media(max-width:600px){#shPan{left:8px;right:8px;width:auto;top:68px;max-height:calc(100vh - 84px)}}
 @media print{#shTab,#shPan{display:none!important}}
+.sh-live{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--hv)}.sh-live b{font-size:13px}
+.sh-plus{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}.sh-plus .btn{min-height:32px;padding:2px 12px}
+.sh-cki{display:flex;align-items:center;gap:6px}.sh-cki .sh-ck{flex:1;margin-top:6px}.sh-dn{text-decoration:line-through;color:var(--mu)}
+.sh-dg{cursor:grab;touch-action:none;user-select:none;color:var(--mu);padding:4px 6px 4px 0;font-size:16px}.sh-i.sh-drag{background:var(--hv);opacity:.7}
+.sh-sum{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}.sh-sum .sh-strip{margin:8px 0}.sh-pos{color:var(--okt)}.sh-neg{color:var(--ert)}
+.sh-lk2{border:0;background:none;color:var(--lnk);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;padding:0 4px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" type="image/png" href="data:image/png;base64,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"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -580,7 +586,6 @@ body.stn-hide #stnRail{display:none}
 @media(prefers-reduced-motion:reduce){#sp *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head><body>
-<div id="sp" aria-hidden="true"><canvas></canvas><div class="glow"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="c"><div class="lg"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="4.2" height="9" rx="2.1"/><rect x="9.9" y="3" width="4.2" height="17" rx="2.1"/><rect x="16.8" y="14" width="4.2" height="6" rx="2.1"/></svg></div><h1 id="spt"></h1><div class="bar"><i></i></div><p>Sell · Track · Grow</p></div><div class="sk">Tap to skip</div></div>
 <script>(function(){var s=document.getElementById('sp');if(!s)return;if(document.documentElement.classList.contains('pane')){s.remove();return}var t=document.getElementById('spt'),nm=(localStorage.getItem('spName')||'Business Tracker');
 nm.split('').forEach(function(c,i){var e=document.createElement('span');e.textContent=c==' '?'\u00a0':c;e.style.animationDelay=(.6+i*.045)+'s';t.appendChild(e)});
 var cv=s.querySelector('canvas'),x=cv.getContext('2d'),W,H,P=[],dp=Math.min(devicePixelRatio||1,2),T0=performance.now(),alive=1;
@@ -598,7 +603,11 @@ var b=document.getElementById('bn');if(b)new MutationObserver(function(){try{loc
 <div class="content"><header class="top"><button class="btn hb" aria-label="Menu" onclick="document.body.classList.toggle('nav')"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Search SKU, name, customer" onkeydown="if(event.key==='Enter')go('search='+encodeURIComponent(this.value))"></div><span class="sp"></span><button class="btn" id="tlBtn" title="Tools: calculator, shipping, timer, themes, sticky notes, split screen" aria-label="Tools" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sp-lb">Tools</span><b id="tlBadge" hidden></b></button><button class="btn" id="spBtn" title="Split screen: show several pages at once" aria-label="Split screen" onclick="spMenu(event)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg><span class="sp-lb">Split screen</span></button><button class="btn tgl" id="tt" aria-label="Toggle theme" onclick="toggleTheme()"></button></header><main id="main"></main><div id="split" aria-label="Split screen"></div></div></div><div id="mo"></div><div id="cf"></div><div id="toast"></div><div id="wl" role="dialog" aria-modal="true" aria-label="Welcome"></div>
 <script>
 /* ===== Version. To release an update: change APP_VERSION and APP_DATE, and add a new entry at the TOP of APP_NOTES. sw.js never needs to change. ===== */
-const APP_VERSION='1.6.0',APP_DATE='12/01/2026',APP_NOTES=[
+const APP_VERSION='1.6.4',APP_DATE='12/13/2026',APP_NOTES=[
+ {v:'1.6.4',d:'12/13/2026',i:['Work shift: every step has a checklist that is saved for next time, and steps that match your work show a live count (orders to ship, listings due, open messages) with a button that opens that page.','New ahead or behind indicator with your expected finish time, +5 and +10 minute buttons, drag to reorder, and Undo on each change.','Pick your top 3 goals when you clock in. Edit your clock-in or clock-out time if you tapped late. If you forget to clock out, the panel asks when you stopped.','End-of-shift summary with planned vs. actual, breaks, what got done and what moves to tomorrow. Weekly hours and an on-time streak show before you clock in.']},
+ {v:'1.6.3',d:'12/13/2026',i:['Work shift: no more task codes. You only see names like Orders or Photos, and the app tracks the type for your timesheet in the background (it only asks "What kind of work is this?" the first time it cannot tell).','"Do now" and the x are replaced by a three-dot menu: Start this now, Move later, Skip today, Change length.','Adding a task now asks only for a name and how long.']},
+ {v:'1.6.2',d:'12/13/2026',i:['Work shift breaks: choose Lunch, Short break or Custom (each with its own countdown and an alert when it ends), or Pause for an interruption with an optional reason. Both freeze the step timer and push later times back.','New "I forgot to press Break" button adds a missed break afterward and takes that time out of the step you were on.']},
+ {v:'1.6.1',d:'12/13/2026',i:['Work shift: your times now follow your clock-in. Clock in early or late and every block for the day moves with you (block lengths stay the same, so the end times move too). This is for that day only, so your weekly schedule is not changed.','If a step runs long or ends early, the steps after it shift automatically.','New "I need to finish earlier" button: pick the time you need to finish, then shrink blocks to fit, drop blocks from the end, or edit each block yourself.','Home and Timesheet show the same updated times for today.']},
  {v:'1.6.0',d:'12/01/2026',i:['New Reports page. Choose this month, last month, a year, all time or your own dates, tick what to include (listings, products, orders, money, customers, payouts, expenses, timesheet, mileage), then download an Excel workbook with a tab for each, CSV files, a printable PDF summary, an HTML report, JSON data or a text summary.','Reports work offline and include totals, platform and category breakdowns, best sellers and top customers.']},
  {v:'1.5.6',d:'11/30/2026',i:['Sticky notes: a tab on the right edge is always on screen, even with no notes yet. Tap the tab to add a new one, or tap any colored strip under it to open just that note. Open as many as you like; they stay open while you use other pages until you close them.','Sticky notes are plain typing in a clean font. Pick from saved colors, add your own color, and delete colors you do not want.']},
  {v:'1.5.5',d:'11/30/2026',i:['Sticky notes: a tab on the right edge of every page opens a side panel of real-looking sticky notes. Pick a color to stick one on. Each note has 7 layouts (plain, lined, grid, dots, checklist, margin, index card), 4 sizes, tape or pin, and a tilt.','Change the font, text size, bold, italic, underline, text color and highlight color on any text inside a sticky note. Pop a note out onto the screen to drag and resize it, or save it as a Notes page.','Notes pages: more highlight colors plus a custom highlight color picker.']},
@@ -609,14 +618,14 @@ const APP_VERSION='1.6.0',APP_DATE='12/01/2026',APP_NOTES=[
  {v:'1.5.0',d:'11/30/2026',i:['Fixed: editing an order, such as adding a tracking number, now saves on every order, including older ones.','Items with no cost now show a red UNKNOWN badge instead of a $0 cost.','The Plan page is rebuilt with one view for each step: Today, Needs listing, Drafts, Planned, Listed, Relisting, Paused, and Calendar. Dates that fall on your days off are flagged, with a button to move them to the next open day.','Every page has an Instructions button that explains what the page is for, with steps and examples.','New app icon: black background with three white bars.','The offline helper file (sw.js) now updates itself, so it never needs to change when you update the app.','Version number and release notes, in the sidebar and in Settings.']}];
 const K='bt-data',SK='bt-snaps';
 const WL_FIRST=(()=>{try{return !localStorage.getItem('bt-welcomed')&&!localStorage.getItem('bt-data')}catch(e){return false}})();
-try{if(WL_FIRST||localStorage.getItem('bt-intro-day')!==new Date().toDateString())document.body.classList.add('wl-on')}catch(e){}
+try{if(WL_FIRST)document.body.classList.add('wl-on')}catch(e){}
 try{const th=localStorage.getItem('bt-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 const setTheme=v=>{try{v?localStorage.setItem('bt-theme',v):localStorage.removeItem('bt-theme')}catch(e){}v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme};
 const D0=()=>({seq:{SUP:0,PRD:0,LST:0,ORD:0},supplies:[],products:[],listings:[],orders:[],statuses:['Received','Packaged','Shipped','Delivered','Completed'],fees:{Vinted:{pct:0,fix:0},Mercari:{pct:0,fix:0},Etsy:{pct:0,fix:0},eBay:{pct:0,fix:0}},codes:[],bundles:[],expenses:[],alloc:{biz:70,per:20,tax:10},log:[],lastBackup:0,payouts:['Chime','PayPal','Venmo','Cash App','Bank account'],carriers:['USPS Ground Advantage','USPS Priority Mail','UPS Ground','FedEx Ground','Pirate Ship','Local pickup'],defCarrier:'',tpls:[],shipAt:'',payAt:'',accts:[],txs:[],cats:['Supplies','Shipping','Platform fees','Inventory purchase','Software','Equipment','Marketing','Bills','Food','Personal','Other'],icats:['Other sales','Paycheck','Gift','Refund','Other income'],cust:{},mig:0,ms:{},biz:{name:"",owner:"",intro:true}});
-function load(){try{return Object.assign(D0(),JSON.parse(localStorage.getItem(K)))}catch(e){return D0()}}
+function load(){try{return Object.assign(D0(),JSON.parse(localStorage.getItem(K)))}catch(e){try{const r=localStorage.getItem(K);if(r){localStorage.setItem('bt-data-corrupt-'+Date.now(),r);setTimeout(()=>{try{toast('Your saved data could not be read. A copy of it was kept in this browser so it can be recovered.')}catch(x){}},1500)}}catch(x){}return D0()}}
 let db=load();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){try{toast('Could not save: browser storage is full. Download a backup now.')}catch(x){}}};
-function snap(why){try{const s=JSON.parse(localStorage.getItem(SK)||'[]');s.unshift({t:Date.now(),why,d:JSON.stringify(db)});localStorage.setItem(SK,JSON.stringify(s.slice(0,8)))}catch(e){}}
+const save=()=>{const d=JSON.stringify(db);try{localStorage.setItem(K,d);return}catch(e){}try{const s=snaps();while(s.length){s.pop();localStorage.setItem(SK,JSON.stringify(s));try{localStorage.setItem(K,d);return}catch(e2){}}}catch(e3){}try{toast('Could not save: browser storage is full. Download a backup now.')}catch(x){}};
+function snap(why){try{const s=JSON.parse(localStorage.getItem(SK)||'[]');s.unshift({t:Date.now(),why,d:JSON.stringify(db)});const n=s[0].d.length;localStorage.setItem(SK,JSON.stringify(s.slice(0,n>5e5?2:n>1e5?4:8)))}catch(e){}}
 const snaps=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]}};
 {const s=snaps();if(!s.length||Date.now()-s[0].t>864e5)snap('Daily')}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -880,7 +889,7 @@ function loadSample(quiet){
  {const ba=db.accts.find(a=>a.kind==='business');db.txs.push({id:uid(),type:'expense',amt:18,t:today(),acct:ba?ba.id:'',to:'',cat:'Supplies',note:'Mailer restock',sample:1},{id:uid(),type:'expense',amt:22.5,t:today(),acct:ba?ba.id:'',to:'',cat:'Equipment',note:'Shipping scale',sample:1})}
  sampleExtras();save();render();if(!quiet)alert('Sample data added. The platform fee percentages are example numbers only. Set your real ones in Settings.')}
 function removeSample(){if(!confirm('Remove all sample data? Your own items stay.'))return;snap('Before removing sample data');['supplies','products','listings','orders','codes','bundles','txs'].forEach(t=>db[t]=db[t].filter(x=>!x.sample));db.pyt=poL().filter(x=>!x.sample);db.tse=tsE().filter(x=>!x.sample);db.cwr=csR().filter(x=>!x.sample);db.clo=schClo().filter(x=>!x.sample);db.dd=schDd().filter(x=>!x.sample);db.stk=stkL().filter(x=>!x.sample);{const c=aoC();c.items=c.items.filter(x=>!x.sample);c.tests=c.tests.filter(x=>!x.sample)}Object.keys(db.tsd||{}).forEach(k=>{if(db.tsd[k].sample)delete db.tsd[k]});save();render()}
-function clearAll(){if(!confirm('Erase ALL data? A snapshot is saved first so you can restore it from Earlier versions.'))return;snap('Before erase all');const f=db.fees,s=db.statuses,q=db.seq,bz=db.biz,pf=db.profile;db=D0();db.biz=bz;db.profile=pf;db.fees=f;db.statuses=s;db.seq=q;save();render()}
+function clearAll(){if(!confirm('Erase ALL data? A snapshot is saved first so you can restore it from Earlier versions.'))return;snap('Before erase all');const f=db.fees,s=db.statuses,q=db.seq,bz=db.biz,pf=db.profile;try{if(pf.iss)pf.iss.items=[];if(pf.age)pf.age.log=[];if(pf.comp)pf.comp.lic=[];if(pf.acc){pf.acc.items=[];pf.acc.tests=[]}}catch(x){}db=D0();db.biz=bz;db.profile=pf;db.fees=f;db.statuses=s;db.seq=q;save();render()}
 function saveSt(){const s=$('#st').value.split(',').map(x=>x.trim()).filter(Boolean);if(!s.length)return;db.orders.forEach(o=>{if(!s.includes(o.status))o.status=s[0]});db.statuses=s;save();alert('Saved')}
 /* ===== v2: inventory + orders upgrade ===== */
 let moAt='',cfAt='';
@@ -1188,6 +1197,13 @@ function pnSet(k,patch,txt){const l=lst(k),b=bf();Object.assign(l,patch);save();
 function pnApply(l){const re=pnSt(l)==='live',t=today();Object.assign(l,{stage:'live',listedAt:t,listAt:'',rcount:(l.rcount||0)+(re?1:0),rnext:l.auto?addD(t,rdays(l)):'',hist:(l.hist||[]).concat([{t:Date.now(),w:re?'Relisted':'Listed'}]).slice(-20)});return re}
 function pnDone(k){const l=lst(k),b=bf(),re=pnApply(l);save();msgDraw();toast((re?'Relisted ':'Listed ')+l.name+(l.auto?'. Next relist '+fd(l.rnext):''),b)}
 const pnSels=()=>[...PV.sel].map(lst).filter(Boolean);
+
+/* Delete for the Listing planner: single row and bulk */
+function pnDelBtn(){return pnSels().length?'<button class="btn ib d" onclick="pnBulkDel()">Delete</button>':''}
+function pnDelB(sk){return '<button class="btn ib d" onclick="pnDel1(\''+sk+'\')">Delete</button>'}
+function pnDelRun(keys){const set=new Set(keys),b=bf();snap('Before listing delete');db.listings=db.listings.filter(x=>!set.has(x.sku));keys.forEach(k=>PV.sel.delete(k));save();msgDraw();toast(keys.length+' listing'+(keys.length==1?'':'s')+' deleted',b)}
+function pnDel1(k){const l=lst(k);if(!l)return;sure('Delete this listing?',esc(l.name)+' ('+l.sku+') will be deleted. A snapshot is saved first, and you can undo right after.','Delete',()=>pnDelRun([k]))}
+function pnBulkDel(){const a=pnSels();if(!a.length)return toast('Nothing to delete here');sure('Delete '+a.length+' listing'+(a.length==1?'':'s')+'?','They will be deleted permanently. A snapshot is saved first, and you can undo right after.','Delete',()=>pnDelRun(a.map(x=>x.sku)))}
 function pnBulkDone(){const b=bf(),a=pnSels();a.forEach(pnApply);PV.sel.clear();save();msgDraw();toast(a.length+' marked done',b)}
 function pnMove(k,d){const l=lst(k);if(!d)return;pnSet(k,pnSt(l)==='live'?{rnext:d}:{listAt:d,stage:'planned'},'Moved to '+fd(d))}
 function pnBulkMove(){pnPickD(d=>{const b=bf();pnSels().forEach(l=>{if(pnSt(l)==='live')l.rnext=d;else{l.listAt=d;l.stage='planned'}});PV.sel.clear();save();msgDraw();toast('Moved to '+fd(d),b)})}
@@ -1322,12 +1338,12 @@ function pnBody(){const T=PV.tab;if(T==='cal'){$('#pnb').innerHTML=pnCalT();retu
  $('#pnb').innerHTML=`<div class="pvh"><h2>${PNI[T][0]}</h2><p>${PNI[T][1]}</p></div><div class="tb"><input type="search" placeholder="Search name or SKU" value="${esc(PV.q)}" oninput="PV.q=this.value;pnTbl()">${T==='need'?'':`<select onchange="PV.pl=this.value;pnTbl()"><option value="">All platforms</option>${Object.keys(db.fees).map(p=>`<option ${PV.pl===p?'selected':''}>${esc(p)}</option>`).join('')}</select>`}${T==='live'||T==='relist'?`<span class="mu">Default relist every</span><input type="number" min="1" value="${db.plan.relistDays}" style="width:70px" onchange="db.plan.relistDays=Math.max(1,Math.floor(num(this.value))||30);save();toast('Default saved')"><span class="mu">days</span>`:''}</div><div id="pnt"></div>`;pnTbl()}
 const pnSort=k=>{const s=PT[PV.tab];s.d=s.k===k?-s.d:1;s.k=k;pnTbl()},pnSortSel=k=>{PT[PV.tab].k=k;pnTbl()},pnSortDir=()=>{PT[PV.tab].d*=-1;pnTbl()},pnSel=(k,c)=>{c?PV.sel.add(k):PV.sel.delete(k);pnTbl()},pnAll=c=>{PV.shown.forEach(k=>c?PV.sel.add(k):PV.sel.delete(k));pnTbl()};
 function pnGrid(cols,rows,id,ac,bk,empty){const s=PT[PV.tab],c=cols.find(x=>x[0]===s.k)||cols[0];rows.sort((a,b)=>{const x=c[2](a),y=c[2](b);return(x>y?1:x<y?-1:0)*s.d});PV.shown=rows.map(id);
- return(PV.sel.size?`<div class="bulk"><b>${PV.sel.size} selected</b>${bk}<button class="btn" onclick="PV.sel.clear();pnTbl()">Clear</button></div>`:'')+(rows.length?`<div class="ov"><table><tr><th><input type="checkbox" onchange="pnAll(this.checked)"></th>${cols.map(x=>`<th onclick="pnSort('${x[0]}')">${x[1]}${s.k===x[0]?(s.d>0?' ▲':' ▼'):''}</th>`).join('')}<th>Actions</th></tr>${rows.map(r=>`<tr><td><input type="checkbox" ${PV.sel.has(id(r))?'checked':''} onchange="pnSel('${id(r)}',this.checked)"></td>${cols.map(x=>`<td>${x[3](r)}</td>`).join('')}<td class="acts">${ac(r)}</td></tr>`).join('')}</table></div>`:PV.q||PV.f||PV.pl?'<div class="pad mu">Nothing matches.</div>':empty)}
+ return(PV.sel.size?`<div class="bulk"><b>${PV.sel.size} selected</b>${bk}${pnDelBtn()}<button class="btn" onclick="PV.sel.clear();pnTbl()">Clear</button></div>`:'')+(rows.length?`<div class="ov"><table><tr><th><input type="checkbox" onchange="pnAll(this.checked)"></th>${cols.map(x=>`<th onclick="pnSort('${x[0]}')">${x[1]}${s.k===x[0]?(s.d>0?' ▲':' ▼'):''}</th>`).join('')}<th>Actions</th></tr>${rows.map(r=>`<tr><td><input type="checkbox" ${PV.sel.has(id(r))?'checked':''} onchange="pnSel('${id(r)}',this.checked)"></td>${cols.map(x=>`<td>${x[3](r)}</td>`).join('')}<td class="acts">${ac(r)}</td></tr>`).join('')}</table></div>`:PV.q||PV.f||PV.pl?'<div class="pad mu">Nothing matches.</div>':empty)}
 function pnDoneMany(ids){const b=bf(),a=ids.map(lst).filter(l=>l&&(pnSt(l)!=='live'||lstock(l)>0));if(!a.length)return;a.forEach(pnApply);PV.sel.clear();save();msgDraw();toast(a.length+' marked done',b)}
 const pnOff=d=>!!d&&!schOpen(d),pnOffTag=d=>pnOff(d)?`<div><span class="b wa">${schAt(d)?'Closed: '+esc(schAt(d).n):pnDow(d)+' is a day off'}</span></div>`:'';
 function pnBulkOpen(){const b=bf(),a=pnSels();let n=0;a.forEach(l=>{const live=pnSt(l)==='live',d=live?l.rnext:l.listAt;if(d&&pnOff(d)){const x=schNext(d,schOpen);if(live)l.rnext=x;else l.listAt=x;n++}});PV.sel.clear();save();msgDraw();toast(n?n+' moved to the next open day':'Nothing selected is on a day off',b)}
 const pnChips=a=>`<div class="pchips">${a.map(c=>`<button class="pchip ${PV.f===c[0]?'on':''} ${c[3]||''}" onclick="PV.f='${c[0]}';PV.sel.clear();pnTbl()"><b>${c[2]}</b> ${c[1]}</button>`).join('')}</div>`,
- pnBulkBar=b=>PV.sel.size?`<div class="bulk"><b>${PV.sel.size} selected</b>${b}<button class="btn" onclick="PV.sel.clear();pnTbl()">Clear</button></div>`:'',
+ pnBulkBar=b=>PV.sel.size?`<div class="bulk"><b>${PV.sel.size} selected</b>${b}${pnDelBtn()}<button class="btn" onclick="PV.sel.clear();pnTbl()">Clear</button></div>`:'',
  pnBtn=(f,l,p)=>`<button class="btn ib ${p?'p':''}" onclick="${f}">${l}</button>`;
 function pnRow(x,t){const l=x.l,k=x.k,sk=l.sku,m=k==='list'?pnMiss(l):[],
  out=x.oos?(lstock(l)<0?' <span class="b er">Oversold</span>':' <span class="b er">Out of stock</span>'):'',
@@ -1336,7 +1352,7 @@ function pnRow(x,t){const l=x.l,k=x.k,sk=l.sku,m=k==='list'?pnMiss(l):[],
  date=x.d?`<input type="date" value="${x.d}" onchange="pnMove('${sk}',this.value)"><div class="${x.d<t?'neg':'mu'}">${rel(x.d)}</div>${pnOffTag(x.d)}`:`<input type="date" value="" onchange="pnMove('${sk}',this.value)"><div class="mu">Not scheduled</div>`,
  acts=k==='relist'?(x.d||x.oos?'':pnBtn(`pnAuto('${sk}',true)`,'Turn on auto-relist'))+(lstock(l)>0?pnBtn(`pnDone('${sk}')`,'Relisted now',!!x.d):'')+pnBtn(`planM('${sk}')`,'Edit')
   :pnBtn(`pnDone('${sk}')`,'Mark listed',1)+pnBtn(`cpL(this,'${sk}','name')`,'Copy title')+pnBtn(`cpL(this,'${sk}','desc')`,'Copy desc')+pnBtn(`planM('${sk}')`,'Edit');
- return `<div class="pr ${k}"><input type="checkbox" ${PV.sel.has(sk)?'checked':''} onchange="pnSel('${sk}',this.checked)"><div class="pn"><div class="pt"><span class="b ${k==='relist'?'in':'ok'}">${k==='relist'?'Relist':'List'}</span>${lk('listings',sk,l.name)}</div><small>${sub}</small>${pnProds(l)}${extra}</div><div class="pd">${date}</div><div class="pa">${acts}</div></div>`}
+ return `<div class="pr ${k}"><input type="checkbox" ${PV.sel.has(sk)?'checked':''} onchange="pnSel('${sk}',this.checked)"><div class="pn"><div class="pt"><span class="b ${k==='relist'?'in':'ok'}">${k==='relist'?'Relist':'List'}</span>${lk('listings',sk,l.name)}</div><small>${sub}</small>${pnProds(l)}${extra}</div><div class="pd">${date}</div><div class="pa">${acts}${pnDelB(sk)}</div></div>`}
 function pnGroups(items,t){const g=[];items.forEach(x=>{const k=x.d<t?'late':x.d<=addD(t,13)?x.d:x.d.slice(0,7);let G=g[g.length-1];if(!G||G.k!==k){G={k,r:[]};g.push(G)}G.r.push(x)});
  return g.map(G=>{const lbl=G.k==='late'?'Overdue':G.k.length===10?rel(G.k)+' · '+pnDow(G.k)+' '+fd(G.k):new Date(+G.k.slice(0,4),+G.k.slice(5)-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}),ids=G.r.filter(x=>!x.oos).map(x=>x.l.sku);
   return `<div class="pg ${G.k==='late'?'late':''}"><span>${lbl}</span><span class="b ${G.k==='late'?'er':'in'}">${G.r.length}</span><span class="sp"></span>${(G.k==='late'||G.k===t)&&ids.length?`<button class="btn ib" onclick="pnDoneMany(['${ids.join("','")}'])">Mark all done</button>`:''}</div>`+G.r.map(x=>pnRow(x,t)).join('')}).join('')}
@@ -1377,7 +1393,7 @@ function pnTbl(){const T=PV.tab,Z=pnSets(),t=Z.t,ok=x=>pnHit(x.l||x)&&pnPf(x.l||
   ['stock','Stock',l=>lstock(l),l=>lstock(l)<0?'<span class="b er">Oversold</span>':lstock(l)===0?'<span class="b er">Out</span>':lstock(l)],
   ['auto','Auto-relist',l=>+!!l.auto,l=>`<label class="row"><input type="checkbox" ${l.auto?'checked':''} onchange="pnAuto('${l.sku}',this.checked)">every ${rdays(l)} d</label>`],
   ['next','Next relist',l=>l.rnext||'9999',l=>l.rnext?fd(l.rnext)+`<div class="${l.rnext<t?'neg':'mu'}" style="font-size:12px">${rel(l.rnext)}</div>`:'<span class="mu">Not scheduled</span>']],rows,l=>l.sku,
-  l=>(lstock(l)>0?pnBtn(`pnDone('${l.sku}')`,'Relisted now',1):'')+pnBtn(`planM('${l.sku}')`,'Edit'),
+  l=>(lstock(l)>0?pnBtn(`pnDone('${l.sku}')`,'Relisted now',1):'')+pnBtn(`planM('${l.sku}')`,'Edit')+pnDelB(l.sku),
   pnBtn('pnBulkDone()','Mark relisted',1)+pnBtn('pnBulkAuto(true)','Auto-relist on')+pnBtn('pnBulkAuto(false)','Auto-relist off')+pnBtn('pnBulkMove()','Move to…'),
   pnOk('No live listings','Mark a planned listing as listed and it shows up here.'))}
  else{const rows=Z.paused.filter(ok);
@@ -1861,17 +1877,10 @@ function wlRestore(){const t=($('#w_t').value.trim()||wl.txt||'').trim();if(!t)r
  if(!p||p.app!=='business-tracker'||!p.data||typeof p.data!=='object')return wlMsg('This is not a Business Tracker backup.');
  if(p.sum!==hash(JSON.stringify(p.data))&&!wl.force){wl.force=1;$('#w_go').textContent='Restore anyway';return wlMsg('The checksum does not match, so this backup may be damaged. You can still restore it anyway.')}
  snap('Before restore');db=Object.assign(D0(),p.data);save();try{localStorage.setItem('bt-welcomed','1')}catch(e){}render();playIntro(()=>toast('Your data was restored'+(db.biz&&db.biz.owner?'. Welcome back, '+db.biz.owner+'.':'.')))}
-function playIntro(done){const e=$('#wl');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){wlEnd();done&&done();return}
- wlLock(true);document.body.classList.add('wl-on');e.className='wi';
- e.innerHTML=`<div class="wic"><div class="wt">${MARK}</div><div class="wn">${esc(((db.biz&&db.biz.name)||'').trim()||'Business Tracker')}</div></div><div style="position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:13px;opacity:.6">Click to skip</div>`;
- try{localStorage.setItem('bt-intro-day',new Date().toDateString())}catch(x){}
- let fin=0,t1;const end=()=>{if(fin)return;fin=1;clearTimeout(t1);e.classList.add('out');setTimeout(()=>{wlEnd();done&&done()},380)};
- t1=setTimeout(end,1900);e.onclick=end;setTimeout(()=>addEventListener('keydown',end,{once:true}),250)}
+function playIntro(done){wlEnd();done&&done()}
 function bootWelcome(){if(WL_FIRST){wlChoose();return}
  try{if(!localStorage.getItem('bt-welcomed'))localStorage.setItem('bt-welcomed','1')}catch(e){}
- let ss=0;try{ss=localStorage.getItem('bt-intro-day')===new Date().toDateString()}catch(e){}
- if(db.biz.intro!==false&&!ss)playIntro();else wlEnd()}
+ wlEnd()}
 bootWelcome();
 
 /* ---- v5: label table cells so they read well as cards on phones ---- */
@@ -2313,6 +2322,7 @@ function vTime(){const[a,b]=tsRange(),t=tsTot(a,b),cs=tsCodes(),cm={};cs.forEach
  $('#main').innerHTML=`<h1>Timesheet <button class="btn p" onclick="tsForm()">Add time</button></h1>
  <div class="row" style="margin-bottom:14px"><div class="seg">${['day','week','month'].map(v=>`<button class="${TS.v===v?'on':''}" onclick="tsSet('${v}')">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><button class="btn ib" onclick="tsNav(-1)">←</button><b>${lab}</b><button class="btn ib" onclick="tsNav(1)">→</button><button class="btn" onclick="TS.a=prToday();vTime()">Today</button></div>
  <div class="grid">${stat('Worked',tsH(t.work),t.brk?tsH(t.brk)+' of breaks not counted':'')}${stat('Planned',tsH(t.plan),'From your work plan in Settings')}${stat('Difference',(dif>=0?'+':'-')+tsH(Math.abs(dif)),dif>=0?'Over plan':'Under plan')}${stat('Extra (unplanned)',tsH(t.ex),t.ex?tsH(t.exAv)+' could have been avoided':'')}</div>
+ ${TS.v==='day'&&window.shTsHTML?window.shTsHTML(a):''}
  <div class="card pad" style="margin-bottom:16px"><b>How your time is working</b> <span class="mu">For this ${TS.v}</span><div class="grid" style="margin:12px 0 0">${stat('Minutes per listing',mpl,t.lst+' listing'+(t.lst===1?'':'s')+' created')}${stat('Minutes per order',mpo,t.ords+' order'+(t.ords===1?'':'s'))}${stat('Rework rate',pc(t.role.rework,t.work),'Share of worked time')}${stat('Waiting rate',pc(t.role.wait,t.work),'Share of worked time')}${stat('Profit per hour',pph,money(t.profit)+' profit on orders made')}</div><div class="mu" style="font-size:12px;margin-top:10px">Listing, order, rework and waiting time come from each task's type in the task list below.</div></div>
  ${TS.v==='day'?`<div class="card pad" style="margin-bottom:16px"><div class="row"><b style="flex:1">Close the day</b>${dc?'<span class="b ok">Closed</span>':''}</div>${dc?`<div class="mu" style="margin:8px 0">Closed at ${new Date(dc.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}: ${tsH(dc.w)} worked of ${tsH(dc.p)} planned${dc.x?', '+tsH(dc.x)+' extra':''}.${dc.note?' '+esc(dc.note):''}</div><button class="btn" onclick="tsReopen()">Reopen day</button>`:`<div class="mu" style="margin:8px 0">${tsH(t.work)} worked of ${tsH(t.plan)} planned. Closing saves the day's totals.</div><div class="row"><input id="tcn" placeholder="Note about the day (optional)" style="flex:1;min-width:160px"><button class="btn p" onclick="tsClose()">Close the day</button></div>`}</div>`:''}
  <div class="card pad" style="margin-bottom:16px"><b>By task</b>${Object.keys(t.by).length?`<div class="est"><table><tr><th>Task</th><th>Time</th><th>Entries</th><th>Average</th></tr>${Object.keys(t.by).sort((x,y)=>t.by[y].m-t.by[x].m).map(k=>{const y=t.by[k],c=cm[k]||{n:k,b:0},av=y.m/y.n,o=c.b>0&&av>c.b*fl/100;return `<tr><td>${esc(k)} · ${esc(c.n)}</td><td><b>${tsH(y.m)}</b></td><td>${y.n}</td><td style="${o?'color:var(--ert)':''}">${Math.round(av)} min${o?' ⚑':''}</td></tr>`}).join('')}</table></div>`:'<div class="mu" style="margin-top:8px">No time added for this period yet.</div>'}</div>
@@ -2365,7 +2375,7 @@ function schDdel(id){db.dd=schDd().filter(x=>x.id!==id);save();vSched()}
 function schChk(){const e=$('#sc_r');if(!e)return;const d=schDate($('#sc_c').value);if(!d){e.innerHTML='<span class="mu">Enter a date as MM/DD/YYYY.</span>';return}const w=schWarn(d),nx=schNext(d,schOpen);e.innerHTML=(w.length?`<div class="warn">${w.map(esc).join('<br>')}<br>Next open day: <b>${DN[tsDt(nx).getDay()]} ${fd(nx)}</b></div>`:`<span class="b ok">Open day. Nothing in the way.</span>`)}
 function schSample(){const y=nowTz().getFullYear();schAddC(schUS(y).concat(schUS(y+1)),'preset',1);let d=tsPlus(prToday(),15);while(tsDt(d).getDay()!==6)d=tsPlus(d,1);if(!schDd().some(x=>x.sample))schDd().push({id:schId(),n:'Example filing reminder',d,sample:1});db.dd.sort((p,q)=>p.d.localeCompare(q.d))}
 function schTodayHTML(){const i=prToday(),d=tsDt(i),bl=schB().filter(b=>b.day===d.getDay()).sort((a,b)=>a.s.localeCompare(b.s)),c=schAt(i),cl=schCloseLbl(i),up=schClo().filter(x=>x.d>i&&x.d<=tsPlus(i,7)),du=schDd().filter(x=>{const e=schEff(x.d);return e>=i&&e<=tsPlus(i,7)}),so=schOrds().filter(o=>o.due<=tsPlus(i,7));
- return `<div class="card pad" style="margin-bottom:16px"><div class="row"><b style="flex:1">Today · ${DN[d.getDay()]} ${fd(i)}</b>${c?`<span class="b ${c.t==='observed'?'wa':'er'}">${c.t==='observed'?'Check carrier service':'Closed'}</span>`:''}${cl?`<span class="b in">${cl}</span>`:''}<a href="#sched">Schedule</a></div>${c?`<div class="mu" style="margin-top:6px">${esc(c.n)}</div>`:''}${bl.length?bl.map(b=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span class="mu" style="width:150px">${t12(b.s)} to ${t12(b.e)}</span><b>${esc(schNm(b,i))}</b></div>`).join(''):'<div class="mu" style="margin-top:8px">No blocks planned for today.</div>'}${up.length?`<div class="mu" style="font-size:13px;margin-top:8px">Coming up: ${up.map(x=>esc(x.n)+' '+fd(x.d)).join(', ')}</div>`:''}${du.length?`<div class="mu" style="font-size:13px;margin-top:4px">Due soon: ${du.map(x=>esc(x.n)+' '+fd(schEff(x.d))).join(', ')}</div>`:''}${so.length?`<div class="warn" style="margin-top:8px">${so.length} order${so.length>1?'s have':' has'} a ship-by date on a closure day: ${so.map(o=>esc(o.sku)+' ('+fd(o.due)+')').join(', ')}</div>`:''}</div>`}
+ return `<div class="card pad" id="schToday" style="margin-bottom:16px"><div class="row"><b class="schT" style="flex:1">Today · ${DN[d.getDay()]} ${fd(i)}</b>${c?`<span class="b ${c.t==='observed'?'wa':'er'}">${c.t==='observed'?'Check carrier service':'Closed'}</span>`:''}${cl?`<span class="b in">${cl}</span>`:''}<a href="#sched">Schedule</a></div>${c?`<div class="mu" style="margin-top:6px">${esc(c.n)}</div>`:''}${(window.shRowsHTML&&window.shRowsHTML(i))||(bl.length?bl.map(b=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span class="mu" style="width:150px">${t12(b.s)} to ${t12(b.e)}</span><b>${esc(schNm(b,i))}</b></div>`).join(''):'<div class="mu" style="margin-top:8px">No blocks planned for today.</div>')}${up.length?`<div class="mu" style="font-size:13px;margin-top:8px">Coming up: ${up.map(x=>esc(x.n)+' '+fd(x.d)).join(', ')}</div>`:''}${du.length?`<div class="mu" style="font-size:13px;margin-top:4px">Due soon: ${du.map(x=>esc(x.n)+' '+fd(schEff(x.d))).join(', ')}</div>`:''}${so.length?`<div class="warn" style="margin-top:8px">${so.length} order${so.length>1?'s have':' has'} a ship-by date on a closure day: ${so.map(o=>esc(o.sku)+' ('+fd(o.due)+')').join(', ')}</div>`:''}</div>`}
 function vSched(){const t=prToday(),y=nowTz().getFullYear(),bl=schB().filter(b=>b.day===SC.day).sort((a,b)=>a.s.localeCompare(b.s)),cl=schClo(),up=cl.filter(c=>c.d>=t),so=schOrds(),sel=[y,y+1],now=nowTz();
  const cd=[];for(let k=0;k<7;k++){const x=new Date(now.getFullYear(),now.getMonth()+k,1),i=schCloseDay(x.getFullYear(),x.getMonth());if(i>=t)cd.push(i)}
  $('#main').innerHTML=`<h1>Schedule</h1>${schTodayHTML()}
@@ -2571,7 +2581,7 @@ function issForm(id,stOv){const c=issCfg(),pre=ISP.pre||{};ISP.pre=null;const x=
 function issSave(id){const c=issCfg(),g=k=>$('#i_'+k).value,act=g('a').trim();if(!act)return toast('Write the action');const st=g('s'),res=g('x').trim();if(c.fin.includes(st)&&!res)return toast('Write the resolution first');
  const b=bf();let x=id?c.items.find(i=>i.id===id):null;if(!x){c.seq++;x={id:'ISS-'+String(c.seq).padStart(4,'0'),ev:[]};c.items.push(x)}
  if(x.pack!==g('k'))x.ev=[];Object.assign(x,{d:g('d')||today(),cat:g('c'),pri:g('p'),ref:g('r').trim().slice(0,60),act:act.slice(0,200),due:g('t'),st,res:res.slice(0,500),pack:g('k'),upd:today()});if(!x.ev)x.ev=[];save();closeM();vIss();toast('Saved '+x.id,b)}
-function issDel(id){sure('Delete '+esc(id)+'?','It is removed from the register.','Delete',()=>{const c=issCfg();c.items=c.items.filter(i=>i.id!==id);save();closeC();closeM();vIss()})}
+function issDel(id){sure('Delete '+esc(id)+'?','It is removed from the register. You can undo right after.','Delete',()=>{const b=bf(),c=issCfg();snap('Before issue delete');c.items=c.items.filter(i=>i.id!==id);save();closeC();closeM();vIss();toast('Deleted '+id,b)})}
 function issSt(id,v){const x=issCfg().items.find(i=>i.id===id);if(!x)return;if(issCfg().fin.includes(v)&&!x.res){issForm(id,v);toast('Write the resolution to finish it');return}const b=bf();x.st=v;x.upd=today();save();vIss();toast(id+' is now '+v,b)}
 function issEv(id){const c=issCfg(),x=c.items.find(i=>i.id===id);if(!x)return;const pk=issPackOf(x);
  openM(`<h2>Evidence pack · ${esc(x.id)}</h2><div class="mu">${esc(x.cat)}${x.ref?' · '+esc(x.ref):''}</div><label>Pack</label><select style="width:100%" onchange="issPackSet('${id}',this.value)"><option value="">None</option>${Object.keys(c.packs).map(k=>`<option ${k===x.pack?'selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -2588,7 +2598,7 @@ function clmDraw(){const e=$('#clm');if(!e)return;const c=issCfg(),k=ISP.claim,o
 function clmAdd(){const c=issCfg(),k=ISP.claim,w=c.wins[k.w],o=ord(k.o);if(!w||!o)return;const b=clmBase(o,w.from)||k.d;if(!b)return;ISP.pre={cat:c.cats.includes('Claim')?'Claim':c.cats[0],ref:o.sku,act:'File: '+w.n,due:addD(b,w.days),pri:c.pris[0],pack:Object.keys(c.packs)[0]||''};issForm(null)}
 /* settings */
 function issNum(v){const c=issCfg();c.p1days=Math.min(60,Math.max(0,Math.round(+v)||0));save();vIss()}
-function issList(k,v){const a=[...new Set(String(v).split(/\r?\n/).map(s=>s.trim().slice(0,40)).filter(Boolean))].slice(0,20);if(!a.length)return toast('Keep at least one');if(k==='fin'&&a.some(s=>issCfg().act.includes(s)))return toast('A status cannot be both active and finished');if(k==='act'&&a.some(s=>issCfg().fin.includes(s)))return toast('A status cannot be both active and finished');issCfg()[k]=a;save();vIss()}
+function issList(k,v){const a=[...new Set(String(v).split(/\r?\n/).map(s=>s.trim().slice(0,40)).filter(Boolean))].slice(0,20);if(!a.length)return toast('Keep at least one');if(k==='fin'&&a.some(s=>issCfg().act.includes(s)))return toast('A status cannot be both active and finished');if(k==='act'&&a.some(s=>issCfg().fin.includes(s)))return toast('A status cannot be both active and finished');const c=issCfg(),oF=c.fin.slice();c[k]=a;let mv=0;c.items.forEach(x=>{if(!c.act.includes(x.st)&&!c.fin.includes(x.st)){x.st=oF.includes(x.st)?c.fin[0]:c.act[0];mv++}});save();vIss();if(mv)toast(mv+' issue'+(mv===1?'':'s')+' moved to a status that still exists')}
 function issPackTxt(n,v){issCfg().packs[n]=String(v).split(/\r?\n/).map(s=>s.trim().slice(0,120)).filter(Boolean).slice(0,30);save();vIss()}
 function issPackAdd(){const n=($('#pk_n').value||'').trim().slice(0,40),p=issCfg().packs;if(!n||p[n])return toast(n?'That pack exists':'Name the pack');p[n]=['Order confirmation','Messages with the buyer'];save();vIss()}
 function issPackDel(n){sure('Delete the pack '+esc(n)+'?','Issues using it keep their record but lose the checklist.','Delete',()=>{const c=issCfg();delete c.packs[n];c.items.forEach(x=>{if(x.pack===n){x.pack='';x.ev=[]}});save();closeC();vIss()})}
@@ -3857,7 +3867,7 @@ setTimeout(function(){var t=$('#tlBtn');if(t)t.classList.toggle('on',!!SP.on)},0
 /* ===== Work shift side panel: start a shift, complete steps, fills the timesheet ===== */
 (function(){
 if(PANE)return;
-var UI=(function(){try{return JSON.parse(localStorage.getItem('bt-sh-ui')||'{}')||{}}catch(e){return{}}})(),view='main',tickId=0,cdc=false;
+var UI=(function(){try{return JSON.parse(localStorage.getItem('bt-sh-ui')||'{}')||{}}catch(e){return{}}})(),view='main',tickId=0,cdc=false,lastMin=0,E=null,B={kind:'lunch',len:30},F=null,MN='',LN='';
 var $$=function(r,s){return r.querySelector(s)},ID=function(i){return document.getElementById(i)};
 var pad=function(n){return n<10?'0'+n:''+n};
 var PF=function(){return db.shPref||(db.shPref={cd:0,next:1,move:0})},S=function(){return db.shift||null};
@@ -3875,7 +3885,12 @@ var KW=[['photo','PHO'],['relist','REL'],['list','LST'],['messag','MSG'],['offer
 function guess(n){var cs=tsCodes(),l=String(n||'').toLowerCase(),m=(db.shMap||{})[l];if(m&&cs.some(function(c){return c.k===m}))return m;
  var c=cs.filter(function(c){return c.k.toLowerCase()===l||c.n.toLowerCase()===l})[0];if(c)return c.k;
  for(var i=0;i<KW.length;i++)if(l.indexOf(KW[i][0])>=0&&cs.some(function(c){return c.k===KW[i][1]}))return KW[i][1];return''}
-function plan(i){var d=tsDt(i).getDay();return schB().filter(function(b){return b.day===d}).sort(function(a,b){return a.s.localeCompare(b.s)}).map(function(b){var nm=schNm(b,i),pm=mins(b.e)-mins(b.s);return{id:sid(),name:nm,k:guess(nm),pm:pm>0?pm:0,ps:b.s,pe:b.e,src:'s',st:'p',seg:[],cur:0,ent:[]}})}
+function fm(m){m=Math.round(m);m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+function nowM(ts){var c=clk(ts);return c.getHours()*60+c.getMinutes()}
+function base(i){var d=tsDt(i).getDay();return schB().filter(function(b){return b.day===d}).sort(function(a,b){return a.s.localeCompare(b.s)})}
+/* how far today's clock-in is from the first block of the weekly template (minutes, + is late) */
+function offFor(i,ts){var b=base(i)[0];return b?nowM(ts)-mins(b.s):0}
+function plan(i,off){off=off||0;var pe=null;return base(i).map(function(b){var nm=schNm(b,i),pm=mins(b.e)-mins(b.s),gp=pe==null?0:Math.max(0,mins(b.s)-pe);pe=mins(b.e);return{id:sid(),name:nm,k:guess(nm),pm:pm>0?pm:0,gp:gp,ps:fm(mins(b.s)+off),pe:fm(mins(b.e)+off),src:'s',st:'p',seg:[],cur:0,ent:[],ck:ckT(nm).map(function(t){return{t:t,d:0}})}})}
 function beep(){try{var C=window.AudioContext||window.webkitAudioContext,a=new C();[0,.35,.7].forEach(function(d){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.2)});setTimeout(function(){a.close()},1500)}catch(e){}}
 
 /* ----- timesheet entries ----- */
@@ -3893,85 +3908,256 @@ function setCd(st,mode,val){var now=Date.now(),end=0;if(mode==='off'){delete st.
  st.cd={m:mode,end:end,al:0,v:val||0}}
 
 /* ----- shift actions ----- */
-function begin(st){var s=S();s.act=st.id;st.st='a';st.cur=Date.now();if(PF().cd&&!st.cd)setCd(st,st.pm>0?'len':'off')}
-function start(){if(db.shift)return;var s=db.shift={id:sid(),d:prToday(),t0:Date.now(),steps:plan(prToday()),brk:0,act:''};var f=pend()[0];if(f)begin(f);view='main';UI.open=true;saveUI();save();draw()}
-function complete(id){var s=S(),st=find(id);if(!st||st.st!=='a')return;if(s.brk)return toast('End your break first');if(!st.k)return toast('Choose a task type first');
+function begin(st){var s=S();s.act=st.id;st.st='a';st.cur=Date.now();if(st.src==='s'&&!st.seg.length){var n0=nowM(st.cur);st.ps=fm(n0);st.pe=fm(n0+(st.pm>0?st.pm:0))}if(PF().cd&&!st.cd)setCd(st,st.pm>0?'len':'off')}
+function start(){if(db.shift)return;var t0=Date.now(),td=prToday(),off=offFor(td,t0),s=db.shift={id:sid(),d:td,t0:t0,off:off,steps:plan(td,off),brk:0,act:'',bt:0,goals:goalsRead()};s.pe0=(function(){var z=s.steps.filter(function(x){return x.src==='s'}).pop();return z?z.pe:''})();db.shDay=null;db.shSum=null;db.shCarry=null;var f=pend()[0];if(f)begin(f);view='main';UI.open=true;saveUI();save();draw()}
+function complete(id){var s=S(),st=find(id);if(!st||st.st!=='a')return;if(s.brk)return toast('End your break first');if(!st.k)return toast('Choose what kind of work this is first');
  closeSeg(st);st.st='d';st.dn=Date.now();delete st.cd;s.act='';toast('Done: '+st.name+' \u00b7 '+dmin(wk(st,Date.now())));var nx=pend()[0];if(nx&&PF().next)begin(nx);save();draw()}
-function brk(){var s=S();if(s.brk)return;if(!tsCodes().some(function(c){return !c.w}))return toast('Add a break task type in your timesheet task list first');var st=find(s.act);if(st)closeSeg(st);s.brk=Date.now();save();draw()}
-function resume(){var s=S();if(!s.brk)return;var cd=tsCodes().filter(function(c){return !c.w})[0],a=s.brk,b=Date.now();if(cd)entry({name:'Break',k:cd.k,ent:[]},a,b);s.brk=0;
+function bkLabel(bk){var k=bk&&bk.kind;return k==='lunch'?'Lunch':k==='short'?'Short break':k==='pause'?'Paused'+(bk.why?': '+bk.why:''):'Break'}
+function bkCode(){return tsCodes().filter(function(c){return !c.w})[0]}
+function brk(kind,len,why){var s=S();if(s.brk)return;if(!bkCode())return toast('Add a break task type in your timesheet task list first');var st=find(s.act);if(st)closeSeg(st);s.brk=Date.now();s.bk={kind:kind||'custom',len:len>0?len:0,why:why||'',al:0};view='main';save();draw()}
+function resume(){var s=S();if(!s.brk)return;var cd=tsCodes().filter(function(c){return !c.w})[0],a=s.brk,b=Date.now();if(cd)entry({name:bkLabel(s.bk),k:cd.k,ent:[]},a,b);s.bt=(s.bt||0)+(b-a);s.brk=0;s.bk=null;
  var st=find(s.act);if(st){st.cur=b;if(st.cd&&st.cd.m!=='until')st.cd.end+=b-a}else if(PF().next&&pend()[0])begin(pend()[0]);save();draw()}
 function startNow(st){var s=S(),act=find(s.act),arr=s.steps;if(s.brk)return false;if(act){closeSeg(act);act.st='p';delete act.cd;s.act=''}
  var i0=arr.indexOf(st);if(i0>=0)arr.splice(i0,1);var ref=act||arr.filter(function(x){return x.st==='p'})[0],idx=ref?arr.indexOf(ref):arr.length;arr.splice(idx,0,st);begin(st);return true}
-function addTask(o){var s=S(),st={id:sid(),name:o.name,k:o.k,pm:o.pm||0,ps:'',pe:'',src:'a',st:'p',seg:[],cur:0,ent:[],why:o.why||'',av:o.av};
+function addTask(o){var s=S(),st={id:sid(),name:o.name,k:o.k,pm:o.pm||0,ps:'',pe:'',src:'a',st:'p',seg:[],cur:0,ent:[],why:o.why||'',av:o.av,ck:ckT(o.name).map(function(t){return{t:t,d:0}})};
  if(o.where==='end'){s.steps.push(st);toast('Added to the end of your list')}
  else if(!startNow(st)){var f=pend()[0],idx=f?s.steps.indexOf(f):s.steps.length;s.steps.splice(idx,0,st);toast('Added as your next step (you are on a break)')}
  var r=db.shRecent=(db.shRecent||[]).filter(function(x){return x.n.toLowerCase()!==o.name.toLowerCase()});r.unshift({n:o.name,k:o.k,pm:o.pm||0});db.shRecent=r.slice(0,8)}
 function undo(id){var st=find(id);if(!st)return;db.tse=tsE().filter(function(e){return st.ent.indexOf(e.id)<0});st.ent=[];st.seg=[];st.cur=0;st.st='p';delete st.dn;save();draw();toast('Undone. Its time was removed from the timesheet')}
-function endShift(){var s=S();if(!s)return;var act=find(s.act);if(act&&!act.k)return toast('Choose a task type for the current step first');
- sure('End your shift?',act?'The step in progress is saved to your timesheet as it stands.':'Everything you completed is already in your timesheet.','End shift',function(){
-  var s2=S();if(!s2)return;if(s2.brk)resume();var a=find(s2.act);if(a){closeSeg(a);a.st='d';a.dn=Date.now()}
-  var n=0,ms=0;s2.steps.forEach(function(x){if(x.st==='d'){n++}ms+=wk(x,Date.now())});db.shift=null;save();draw();toast('Shift ended: '+n+' step'+(n===1?'':'s')+', '+dmin(ms)+' worked. See your Timesheet.')})}
 
 /* ----- tick: clocks and countdown alarms ----- */
-function tick(){var s=S();if(!s){clearInterval(tickId);tickId=0;return}var now=Date.now(),e=ID('sh-el'),w=ID('sh-wk'),t=ID('sh-t'),c=ID('sh-cd'),b=ID('sh-b'),tot=0;
+function tick(){var s=S();if(!s){clearInterval(tickId);tickId=0;return}var now=Date.now();if(view==='stale')return;if(view==='main'&&staleChk(s)){draw();return}if(Math.floor(now/6e4)!==lastMin){lastMin=Math.floor(now/6e4);refreshTimes(s,now);refreshOthers()}var e=ID('sh-el'),w=ID('sh-wk'),t=ID('sh-t'),c=ID('sh-cd'),b=ID('sh-b'),tot=0;
  s.steps.forEach(function(x){tot+=wk(x,now)});if(e)e.textContent=dur(now-s.t0);if(w)w.textContent=dmin(tot);if(b&&s.brk)b.textContent=dur(now-s.brk);
+ if(s.brk&&s.bk&&s.bk.len>0){var br=s.brk+s.bk.len*6e4-now,bc=ID('sh-bc');if(bc){bc.textContent=br>0?bkLabel(s.bk)+' ends in '+dur(br):bkLabel(s.bk)+' is over \u00b7 '+dur(-br)+' ago';bc.classList.toggle('sh-over',br<=0)}
+  if(br<=0&&!s.bk.al){s.bk.al=1;save();beep();toast('\u23f0 '+bkLabel(s.bk)+' is over');var pp=ID('shPan');if(pp){pp.classList.add('sh-ring');setTimeout(function(){pp.classList.remove('sh-ring')},3000)}}}
  var a=find(s.act);if(a&&a.st==='a'&&!s.brk){if(t)t.textContent=dur(wk(a,now));
   if(a.cd){var r=a.cd.end-now;if(c){c.textContent=r>0?'Countdown '+dur(r)+' left':'Time is up \u00b7 over by '+dur(-r);c.classList.toggle('sh-over',r<=0)}
    if(r<=0&&!a.cd.al){a.cd.al=1;save();beep();toast('\u23f0 Time is up: '+a.name);var p=ID('shPan');if(p){p.classList.add('sh-ring');setTimeout(function(){p.classList.remove('sh-ring')},3000)}if(PF().move&&a.k)complete(a.id)}}}}
+
+/* ----- times follow your clock-in: one timeline for the panel, Home and Timesheet ----- */
+/* Done steps use real times. The step in progress ends when its planned length is used up (or now, if it is past that). Every step after it starts when the one before ends, keeping the template's gaps, so a long step pushes the rest later and an early finish pulls them earlier. */
+function rows(s,now,ov){var act=find(s.act),cur=s.t0,out=[],ae=0,seen=false;
+ s.steps.forEach(function(x){if(x.st==='d'){var b=x.seg.length?x.seg[x.seg.length-1][1]:x.dn;if(b>cur)cur=b}});
+ if(act){ae=now+(act.pm>0?Math.max(0,act.pm*6e4-wk(act,now)):0);if(ae>cur)cur=ae}else if(now>cur)cur=now;
+ s.steps.forEach(function(x){var drop=x.st==='p'&&ov&&ov.drop&&ov.drop[x.id],pm=x.st==='p'&&ov&&ov.len&&ov.len[x.id]!=null?ov.len[x.id]:x.pm,r={id:x.id,n:x.name,pm:pm,st:drop?'x':x.st};
+  if(x.st==='d'){r.s=x.seg.length?x.seg[0][0]:x.dn;r.e=x.seg.length?x.seg[x.seg.length-1][1]:x.dn;seen=true}
+  else if(x.st==='a'){r.s=x.seg.length?x.seg[0][0]:x.cur;r.e=ae;seen=true}
+  else if(r.st==='p'){var a=cur+(seen?(x.gp||0)*6e4:0);r.s=a;r.e=a+(pm||0)*6e4;cur=r.e;seen=true}
+  out.push(r)});return out}
+function lastEnd(R){var l=0;R.forEach(function(r){if(r.st!=='x'&&r.st!=='u'&&r.e>l)l=r.e});return l}
+function freeze(s){var R=rows(s,Date.now());return{d:s.d,off:s.off||0,t0:s.t0,rows:R.map(function(r){return r.st==='p'?{n:r.n,st:'u'}:r.st==='x'?{n:r.n,st:'x'}:{n:r.n,st:'d',s:r.s,e:r.e}})}}
+function body(r){var h='<div class="mu" style="margin-top:6px;font-size:13px">Clocked in '+hm(r.t0)+(r.off?' \u00b7 blocks moved '+Math.abs(r.off)+' min '+(r.off>0?'later':'earlier')+' for today only':'')+'</div>';
+ h+='<div class="schl">';r.rows.forEach(function(x){var t=x.st==='x'?'Dropped':x.st==='u'?'Not done':hm(x.s)+' to '+hm(x.e);
+  h+='<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span class="mu" style="width:150px">'+t+'</span><b'+(x.st==='x'||x.st==='u'?' class="mu"':'')+'>'+esc(x.n)+'</b>'+(x.st==='a'?'<span class="b in">Now</span>':x.st==='d'?'<span class="b ok">Done</span>':'')+'</div>'});h+='</div>';
+ if(r.bl)h+='<div class="mu" style="margin-top:8px;font-size:13px">'+r.bl+' since '+hm(r.bt)+'. Later times move back until you are back.</div>';
+ if(r.live){var l=lastEnd(r.rows);if(l)h+='<div class="mu" style="margin-top:8px;font-size:13px">On track to finish about '+hm(l)+(r.fin?' \u00b7 Finish by '+hm(r.fin):'')+'</div>'}
+ return h}
+window.shRows=function(i){var s=S();if(s&&s.d===i)return{live:1,off:s.off||0,t0:s.t0,fin:s.fin||0,bt:s.brk||0,bl:s.brk?(s.bk&&s.bk.kind==='pause'?'Paused':'On a break'):'',rows:rows(s,Date.now())};var f=db.shDay;if(f&&f.d===i)return{live:0,off:f.off||0,t0:f.t0,fin:0,rows:f.rows};return null};
+window.shRowsHTML=function(i){var r=window.shRows(i);return r?body(r):''};
+window.shTsHTML=function(a){var r=window.shRows(a);if(!r)return '';return '<div class="card pad" id="shTsCard" data-d="'+a+'" style="margin-bottom:16px"><div class="row"><b style="flex:1">Today\u2019s shift</b>'+(r.live?'<span class="b ok">On shift</span>':'')+'</div>'+body(r)+'</div>'};
+function refreshOthers(){var tt=document.querySelector('#main .krow .schT');
+ if(tt&&typeof schTodayHTML==='function'){var kn=tt.closest('.krow').querySelector('.n'),tp=document.createElement('div');tp.innerHTML=schTodayHTML();var cd=tp.firstElementChild;
+  if(kn&&cd){var ti=cd.querySelector(':scope>.row>b'),ds=document.createElement('div');ds.className='mu';[].slice.call(cd.children,1).forEach(function(x){while(x.firstChild)ds.appendChild(x.firstChild)});kn.replaceChildren(ti,ds)}}
+ var a=ID('schToday');if(a&&typeof schTodayHTML==='function'){var t=document.createElement('div');t.innerHTML=schTodayHTML();if(t.firstElementChild)a.replaceWith(t.firstElementChild)}
+ var b=ID('shTsCard');if(b){var t2=document.createElement('div');t2.innerHTML=window.shTsHTML(b.dataset.d);if(t2.firstElementChild)b.replaceWith(t2.firstElementChild)}}
+function refreshTimes(s,now){var R=rows(s,now),M={};R.forEach(function(r){M[r.id]=r});[].forEach.call(document.querySelectorAll('#shPan [data-tm]'),function(e){var r=M[e.dataset.tm];if(r)e.textContent=hm(r.s)});var pc=ID('sh-pc'),l=lastEnd(R);if(pc&&l)pc.innerHTML=paceLine(s,l);[].forEach.call(document.querySelectorAll('#shPan [data-lv]'),function(e){var x=find(e.dataset.lv),v=x&&liveFor(x);if(v)e.textContent=v.t})}
+function info(s,R){var l=lastEnd(R),h='';
+ if(s.off)h+='<div class="sh-note">You clocked in '+Math.abs(s.off)+' min '+(s.off>0?'late':'early')+', so today\u2019s blocks moved with you. Your weekly schedule is unchanged.</div>';
+ if(l)h+='<div class="sh-mu" id="sh-pc" style="margin:-4px 0 10px">'+paceLine(s,l)+'</div>';
+ if(s.fin&&l>s.fin+30000)h+='<div class="sh-note" style="color:var(--ert)">About '+Math.round((l-s.fin)/6e4)+' min past your finish time. Use \u201cI need to finish earlier\u201d to fit it.</div>';
+ return h}
+function prev(pl,i){if(!pl.length)return '';var off=offFor(i,Date.now()),a=pl[0],z=pl[pl.length-1];
+ return '<div class="sh-note" style="margin-top:8px">Your times follow your clock-in. '+(off?'Start now and today runs '+t12(fm(mins(a.ps)+off))+' to '+t12(fm(mins(z.pe)+off))+' instead of '+t12(a.ps)+' to '+t12(z.pe)+'.':'Start now and you are right on schedule.')+'</div>'}
+
+/* ----- I need to finish earlier ----- */
+function finTs(v){if(!/^\d\d:\d\d$/.test(v||''))return null;var now=Date.now(),c=clk(now);return now+(mins(v)-(c.getHours()*60+c.getMinutes()+c.getSeconds()/60))*6e4}
+function earlyCalc(){var s=S(),now=Date.now(),ft=finTs(E.fin);if(ft==null)return{ok:0,msg:'Pick the time you need to finish.'};if(ft<=now)return{ok:0,msg:'That time has already passed.'};
+ var l=lastEnd(rows(s,now,{drop:E.drop,len:E.len}));return{ok:1,ft:ft,last:l,over:Math.round((l-ft)/6e4)}}
+function earlySum(){var s=S(),el=ID('sh-es');if(!s||!E||!el)return;var c=earlyCalc();rows(s,Date.now(),{drop:E.drop,len:E.len}).forEach(function(r){var sp=ID('sh-et-'+r.id);if(sp)sp.textContent=r.st==='x'?'Dropped':hm(r.s)+' to '+hm(r.e)});
+ el.innerHTML=!c.ok?esc(c.msg):c.over>0?'<b style="color:var(--ert)">'+c.over+' min too long.</b> At this pace you finish about '+hm(c.last)+', after '+hm(c.ft)+'. Shrink or drop blocks.':'<b>That fits.</b> You finish about '+hm(c.last)+(c.over<=-1?', with '+(-c.over)+' min to spare':'')+'.'}
+function vEarly(){var s=S(),now=Date.now();if(!E)E={fin:s.fin?fm(nowM(s.fin)):'',drop:{},len:{}};var q=pend();
+ var h=head('Finish earlier')+'<div class="sh-b"><div class="sh-l">I need to finish by</div><input type="time" id="sh-fin" value="'+E.fin+'"><div class="sh-note" id="sh-es" style="margin-top:10px"></div>';
+ h+=q.length?'<div class="sh-l">Blocks still to do</div><div class="sh-list">'+q.map(function(x){var d=E.drop[x.id],m=E.len[x.id]!=null?E.len[x.id]:x.pm;return '<div class="sh-i"><input type="checkbox" data-ek="'+x.id+'" aria-label="Keep this block"'+(d?'':' checked')+'><span class="sh-nm">'+esc(x.name)+'<small id="sh-et-'+x.id+'"></small></span><input data-el="'+x.id+'" inputmode="numeric" aria-label="Minutes" value="'+m+'" style="width:58px"'+(d?' disabled':'')+'><span class="sh-mu">min</span></div>'}).join('')+'</div>':'<div class="sh-note" style="margin-top:10px">No blocks left to change.</div>';
+ h+='<div class="sh-row"><button type="button" class="btn" data-a="earlyfit">Shrink to fit</button><button type="button" class="btn" data-a="earlydrop">Drop from the end</button></div>';
+ h+='<div class="sh-row"><button type="button" class="btn p sh-go" data-a="earlyok">Apply</button><button type="button" class="btn" data-a="earlyno">Cancel</button></div>';
+ if(s.fin)h+='<button type="button" class="btn sh-add" data-a="earlyclr">Clear my finish time</button>';
+ return h+'</div>'}
+function earlyFit(){var s=S(),now=Date.now(),ft=finTs(E.fin);if(ft==null||ft<=now)return toast('Pick a finish time that is still ahead');
+ var q=pend().filter(function(x){return !E.drop[x.id]}),z={};if(!q.length)return;q.forEach(function(x){z[x.id]=0});
+ var A=Math.floor((ft-lastEnd(rows(s,now,{drop:E.drop,len:z})))/6e4),L=q.map(function(x){return E.len[x.id]!=null?E.len[x.id]:x.pm}),n=L.filter(function(m){return m>0}).length,tot=L.reduce(function(a,b){return a+b},0);
+ if(tot<=A)return toast('Everything already fits');if(A<n*5)return toast('Not enough time to keep every block. Drop one or more.');
+ var k=A/tot;L=L.map(function(m){return m>0?Math.max(5,Math.floor(m*k/5)*5):0});tot=L.reduce(function(a,b){return a+b},0);
+ while(tot>A){var j=L.indexOf(Math.max.apply(null,L));if(L[j]<=5)break;L[j]-=5;tot-=5}
+ q.forEach(function(x,i){E.len[x.id]=L[i]})}
+function earlyDrop(){var ft=finTs(E.fin);if(ft==null||ft<=Date.now())return toast('Pick a finish time that is still ahead');
+ for(var g=0;g<60;g++){var c=earlyCalc();if(!c.ok||c.over<=0)break;var q=pend().filter(function(x){return !E.drop[x.id]});if(!q.length)break;E.drop[q[q.length-1].id]=1}}
+function earlyApply(){var s=S(),c=earlyCalc();if(!c.ok)return toast(c.msg);var nd=0,ns=0;
+ pend().forEach(function(x){if(E.drop[x.id]){x.st='x';nd++}else if(E.len[x.id]!=null&&E.len[x.id]!==x.pm){x.pm=Math.max(0,Math.round(E.len[x.id]));ns++}});
+ s.fin=c.ft;E=null;view='main';save();draw();toast('Finish time set to '+hm(c.ft)+(nd?' \u00b7 dropped '+nd:'')+(ns?' \u00b7 shrunk '+ns:'')+(c.over>0?'. Still '+c.over+' min over.':''))}
+function earlyChange(t){if(!E)return false;
+ if(t.id==='sh-fin'){E.fin=t.value;earlySum();return true}
+ if(t.dataset.ek){if(t.checked)delete E.drop[t.dataset.ek];else E.drop[t.dataset.ek]=1;var li=ID('shPan').querySelector('[data-el="'+t.dataset.ek+'"]');if(li)li.disabled=!t.checked;earlySum();return true}
+ if(t.dataset.el){var v=Math.max(0,Math.round(parseFloat(String(t.value).replace(',','.'))||0));E.len[t.dataset.el]=v;t.value=v;earlySum();return true}
+ return false}
+
+/* ----- break / pause and "I forgot to press Break" ----- */
+var BKD={lunch:30,short:10,custom:15,pause:0};
+function kindOpts(cur){return [['lunch','Lunch'],['short','Short break'],['custom','Custom break'],['pause','Pause (interruption)']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+function vBrk(){var pz=B.kind==='pause';
+ return head('Break or pause')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">What kind?</div><select id="sh-bk">'+kindOpts(B.kind)+'</select>'+
+ (pz?'<div class="sh-l">Reason <span class="sh-mu">(optional)</span></div><input id="sh-br" maxlength="80" placeholder="e.g. Phone call, someone at the door">':'<div class="sh-l">Minutes</div><input id="sh-bm" inputmode="numeric" value="'+B.len+'">')+
+ '<div class="sh-note" style="margin-top:10px">'+(pz?'Use a pause for an interruption. No alert is set; press Resume when you are back.':'You get an alert when the break is over.')+' Your step timer freezes and later times move back by the time you are away.</div>'+
+ '<div class="sh-row"><button type="button" class="btn p sh-go" data-a="bkgo">'+(pz?'Pause now':'Start '+(B.kind==='lunch'?'lunch':B.kind==='short'?'break':'break'))+'</button><button type="button" class="btn" data-a="bkno">Cancel</button></div><button type="button" class="btn sh-add" data-a="forgot">I forgot to press Break</button></div>'}
+function bkGo(){var pz=B.kind==='pause';if(pz)return brk('pause',0,(ID('sh-br')||{value:''}).value.trim().slice(0,80));
+ var m=Math.round(parseFloat(String((ID('sh-bm')||{}).value||'').replace(',','.')));if(!(m>0))return toast('Enter the minutes');brk(B.kind,Math.min(m,600),'')}
+function vForgot(){var s=S(),n=nowM(Date.now());if(!F)F={kind:'lunch'};var t0=nowM(s.t0),a=F.a||fm(Math.max(t0,n-30)),b=F.b||fm(n);
+ return head('Add a missed break')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">What kind?</div><select id="sh-fk">'+kindOpts(F.kind)+'</select><div class="sh-l">Started</div><input type="time" id="sh-fa" value="'+a+'"><div class="sh-l">Ended</div><input type="time" id="sh-fb" value="'+b+'">'+
+ (F.kind==='pause'?'<div class="sh-l">Reason <span class="sh-mu">(optional)</span></div><input id="sh-fr" maxlength="80">':'')+
+ '<div class="sh-note" style="margin-top:10px">That time is taken out of the step you were on, added to your timesheet as a break, and later times move back.</div><div class="sh-row"><button type="button" class="btn p sh-go" data-a="fgadd">Add it</button><button type="button" class="btn" data-a="fgno">Cancel</button></div></div>'}
+function carve(x,a,b){var keep=[],ch=false;x.seg.forEach(function(g){if(g[1]<=a||g[0]>=b){keep.push(g);return}ch=true;if(g[0]<a)keep.push([g[0],a]);if(g[1]>b)keep.push([b,g[1]])});
+ if(!ch)return false;db.tse=tsE().filter(function(e){return x.ent.indexOf(e.id)<0});x.ent=[];x.seg=[];keep.forEach(function(g){x.seg.push(g);entry(x,g[0],g[1])});return true}
+function forgotAdd(){var s=S();if(s.brk)return toast('End your current break first');var cd=bkCode();if(!cd)return toast('Add a break task type in your timesheet task list first');
+ var a=finTs(ID('sh-fa').value),b=finTs(ID('sh-fb').value),now=Date.now();if(a==null||b==null)return toast('Enter the start and end time');
+ if(b<=a)return toast('The end must be after the start');if(b>now+30000)return toast('That end time is still ahead');if(a<s.t0-30000)return toast('That starts before you clocked in');if(b-a<60000)return toast('Under a minute, so nothing was added');
+ if(b>now)b=now;var kind=F?F.kind:'custom',why=kind==='pause'&&ID('sh-fr')?ID('sh-fr').value.trim().slice(0,80):'';
+ s.steps.forEach(function(x){if(x.st==='d'||x.st==='a'||x.st==='p'){if(x.seg.length)carve(x,a,b)}});
+ var act=find(s.act);if(act&&act.cur&&act.cur<b){if(act.cur<=a){act.seg.push([act.cur,a]);entry(act,act.cur,a);act.cur=b}else act.cur=b;if(act.cd&&act.cd.m!=='until')act.cd.end+=b-a}
+ entry({name:bkLabel({kind:kind,why:why}),k:cd.k,ent:[]},a,b);s.bt=(s.bt||0)+(b-a);view='main';F=null;save();draw();toast('Added '+dmin(b-a)+' to your timesheet. Later times moved back.')}
+
+/* ----- three-dot menu: start now, move later, skip today, change length ----- */
+function menuHTML(x){var a=x.st==='a',i=x.id;return '<div class="sh-menu">'+(a?'':'<button type="button" data-a="m-now" data-id="'+i+'">Start this now</button>')+'<button type="button" data-a="m-later" data-id="'+i+'">Move later</button><button type="button" data-a="m-skip" data-id="'+i+'">Skip today</button><button type="button" data-a="m-len" data-id="'+i+'">Change length</button></div>'}
+function moveLater(id){var s=S(),arr=s.steps,x=find(id);if(!x)return;var i=arr.indexOf(x),j=-1,k;for(k=i+1;k<arr.length;k++)if(arr[k].st==='p'){j=k;break}
+ if(j<0)return toast('It is already the last step');
+ var was=x.st==='a';if(was){if(s.brk)return toast('End your break first');closeSeg(x);x.st='p';delete x.cd;s.act=''}
+ arr.splice(i,1);arr.splice(j,0,x);x.gp=0;if(was){var f=pend()[0];if(f&&f!==x)begin(f)}toast('Moved later',UB)}
+function skipToday(id){var s=S(),x=find(id);if(!x)return;var was=x.st==='a';if(was)closeSeg(x);x.st='x';delete x.cd;if(was){s.act='';var f=pend()[0];if(f&&!s.brk&&PF().next)begin(f)}toast('Skipped for today',UB)}
+function vLen(){var x=find(LN);if(!x)return vRun();return head('Change length')+'<div class="sh-b"><div class="sh-big" style="margin-bottom:8px">'+esc(x.name)+'</div><div class="sh-l" style="margin-top:0">How long? <span class="sh-mu">(minutes)</span></div><input id="sh-lm" inputmode="numeric" value="'+(x.pm||'')+'"><div class="sh-row"><button type="button" class="btn p sh-go" data-a="lensave">Save</button><button type="button" class="btn" data-a="lenno">Cancel</button></div></div>'}
+function lenSave(){var x=find(LN),v=Math.round(parseFloat(String(ID('sh-lm').value||'').replace(',','.')));if(!x){view='main';return draw()}if(!(v>0))return toast('Enter the minutes');
+ x.pm=Math.min(v,720);if(x.src==='s'&&x.ps)x.pe=fm(mins(x.ps)+x.pm);if(x.st==='a'&&x.cd&&x.cd.m==='len')setCd(x,'len');LN='';view='main';save();draw();toast('Length is now '+x.pm+' min')}
+function namesList(){var o=[],seen={};function add(n){var l=String(n||'').toLowerCase();if(n&&!seen[l]){seen[l]=1;o.push(n)}}(db.shRecent||[]).forEach(function(r){add(r.n)});var s=S();if(s)s.steps.forEach(function(x){if(x.st==='p'||x.st==='x')add(x.name)});tsCodes().forEach(function(c){if(c.w&&c.k!=='EXTRA')add(c.n)});return o}
+
+/* ----- v1.6.4: checklists, live counts, pace, goals, edit times, summary, streak ----- */
+var UB='';
+function ckT(n){return(db.shCk&&db.shCk[String(n||'').toLowerCase()])||[]}
+function ckSave(x){(db.shCk=db.shCk||{})[x.name.toLowerCase()]=(x.ck||[]).map(function(c){return c.t})}
+function reent(x){db.tse=tsE().filter(function(e){return x.ent.indexOf(e.id)<0});x.ent=[];x.seg.forEach(function(g){entry(x,g[0],g[1])})}
+function dtl(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function lastAct(s){var l=s.t0;s.steps.forEach(function(x){x.seg.forEach(function(g){if(g[1]>l)l=g[1]})});var a=find(s.act);if(a&&a.cur&&a.cur>l)l=a.cur;if(s.brk&&s.brk>l)l=s.brk;return l}
+function pEnd(s){return s.pe0?s.t0+(mins(s.pe0)-nowM(s.t0))*6e4:0}
+function paceLine(s,l){var p=pEnd(s),d=p?Math.round((l-p)/6e4):0,b=!p?'':Math.abs(d)<2?'<span class="b ok">On schedule</span> ':d>0?'<span class="b wa">Behind '+d+' min</span> ':'<span class="b ok">Ahead '+(-d)+' min</span> ';return b+'Expected finish '+hm(l)+(s.fin?' \u00b7 Finish by '+hm(s.fin):'')}
+function plus(id,m){var x=find(id);if(!x)return;UB=bf();x.pm=(x.pm||0)+m;if(x.pe)x.pe=fm(mins(x.pe)+m);if(x.cd&&x.cd.m!=='until'){x.cd.end+=m*6e4;if(x.cd.end>Date.now())x.cd.al=0}save();draw();toast('+'+m+' min on '+x.name,UB)}
+function liveFor(x){var k=x.k||guess(x.name),t=today(),n;
+ if(k==='ORD'||k==='SHP'||k==='PAC'){n=active(db.orders).filter(function(o){return db.statuses.indexOf(o.status)<shipIdx()}).length;return{t:n+' order'+(n===1?'':'s')+' to ship',p:'orders',b:'Open Orders'}}
+ if(k==='LST'||k==='REL'||k==='PHO'){n=pnTasks().filter(function(z){return z.d&&z.d<=t}).length;return{t:n+' listing'+(n===1?'':'s')+' due',p:'plan',b:'Open Plan'}}
+ if(k==='MSG'){n=inbox().length;return{t:n+' open message'+(n===1?'':'s'),p:'messages',b:'Open Messages'}}
+ return null}
+function liveHTML(x){var v=liveFor(x);return v?'<div class="sh-live"><b data-lv="'+x.id+'">'+v.t+'</b><button type="button" class="sh-sm" data-a="open" data-p="'+v.p+'">'+v.b+'</button></div>':''}
+function ckHTML(x){var c=x.ck||[],n=c.filter(function(i){return i.d}).length;
+ return '<div class="sh-l">Checklist'+(c.length?' <span class="sh-mu">'+n+'/'+c.length+'</span>':'')+'</div>'+c.map(function(i,j){return '<div class="sh-cki"><label class="sh-ck"><input type="checkbox" data-ck="'+x.id+'" data-j="'+j+'"'+(i.d?' checked':'')+'><span'+(i.d?' class="sh-dn"':'')+'>'+esc(i.t)+'</span></label><button type="button" class="sh-ic" data-a="ckdel" data-id="'+x.id+'" data-j="'+j+'" aria-label="Remove item">\u00d7</button></div>'}).join('')+'<div class="sh-row"><input id="sh-cki" maxlength="80" placeholder="Add a checklist item"><button type="button" class="btn" data-a="ckadd" data-id="'+x.id+'">Add</button></div><div class="sh-mu" style="margin-top:4px">Saved for next time you do \u201c'+esc(x.name)+'\u201d.</div>'}
+function ckAdd(id){var x=find(id),e=ID('sh-cki'),v=e&&e.value.trim().slice(0,80);if(!x||!v)return;(x.ck=x.ck||[]).push({t:v,d:0});ckSave(x);save();draw();var n=ID('sh-cki');if(n)n.focus()}
+function goalsHTML(){var c=db.shCarry,g=(c&&c.goals)||[],h='<div class="sh-l">Top 3 goals for today <span class="sh-mu">(optional)</span></div>';for(var i=0;i<3;i++)h+='<input id="sh-g'+i+'" maxlength="80" placeholder="Goal '+(i+1)+'" value="'+esc(g[i]||'')+'" style="margin-bottom:6px">';
+ if(c&&c.items&&c.items.length)h+='<div class="sh-note">Moved from '+fd(c.d)+': '+esc(c.items.slice(0,6).join(', '))+(c.items.length>6?' and '+(c.items.length-6)+' more':'')+'</div>';return h}
+function goalsRead(){var g=[];for(var i=0;i<3;i++){var e=ID('sh-g'+i);if(e&&e.value.trim())g.push({t:e.value.trim().slice(0,80),d:0})}return g}
+function goalRunHTML(s){var g=s.goals||[];if(!g.length)return '';var n=g.filter(function(x){return x.d}).length;return '<div class="sh-l">Today\u2019s goals <span class="sh-mu">'+n+'/'+g.length+'</span></div><div class="sh-list">'+g.map(function(x,j){return '<div class="sh-i"><label class="sh-ck" style="margin:0"><input type="checkbox" data-gl="'+j+'"'+(x.d?' checked':'')+'><span'+(x.d?' class="sh-dn"':'')+'>'+esc(x.t)+'</span></label></div>'}).join('')+'</div>'}
+function statsHTML(){var td=prToday(),d=tsDt(td),ws=tsIso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7)),w=0,L=(db.shLog||[]).slice().sort(function(a,b){return a.d<b.d?1:-1}),st=0,s=S();
+ L.forEach(function(l){if(l.d>=ws&&l.d<=td)w+=l.w});for(var i=0;i<L.length;i++){if(L[i].late<=5)st++;else break}if(!L.length&&!w)return '';
+ return '<div class="sh-strip"><div><span>This week</span><b>'+dmin(w*6e4)+'</b></div><div><span>On-time streak</span><b>'+st+' day'+(st===1?'':'s')+'</b></div></div>'}
+function sumHTML(){var m=db.shSum;if(!m)return '';var df=m.ac-m.pl,gd=m.g.filter(function(g){return g.d}).length;
+ return '<div class="sh-sum"><div class="sh-row" style="margin:0;align-items:center"><b style="flex:1">Shift summary \u00b7 '+fd(m.d)+'</b><button type="button" class="sh-sm" data-a="sumx">Dismiss</button></div><div class="sh-mu">'+hm(m.i)+' to '+hm(m.o)+(m.df!=null?' \u00b7 '+(Math.abs(m.df)<2?'on schedule':m.df>0?m.df+' min later than planned':(-m.df)+' min earlier than planned'):'')+(m.late>5?' \u00b7 clocked in '+m.late+' min late':'')+'</div>'+
+ '<div class="sh-strip"><div><span>Planned</span><b>'+dmin(m.pl*6e4)+'</b></div><div><span>Actual</span><b>'+dmin(m.ac*6e4)+'</b></div><div><span>Breaks</span><b>'+dmin(m.br*6e4)+'</b></div></div>'+
+ (m.pl?'<div class="sh-mu" style="margin:-4px 0 8px">'+(Math.abs(df)<2?'Right on plan.':df>0?'<span class="sh-neg">'+df+' min over plan.</span>':'<span class="sh-pos">'+(-df)+' min under plan.</span>')+'</div>':'')+
+ '<div class="sh-l">Done ('+m.rows.filter(function(r){return r.ok}).length+')</div><div class="sh-list">'+(m.rows.map(function(r){return '<div class="sh-i sh-d"><span class="sh-nm">'+esc(r.n)+'</span><span class="sh-mu">'+(r.p?r.p+' planned \u00b7 ':'')+r.a+' min'+(r.ok?'':' (not finished)')+'</span></div>'}).join('')||'<div class="sh-i"><span class="sh-mu">Nothing completed</span></div>')+'</div>'+
+ (m.g.length?'<div class="sh-l">Goals '+gd+'/'+m.g.length+'</div><div class="sh-mu">'+m.g.map(function(g){return (g.d?'\u2713 ':'\u25cb ')+esc(g.t)}).join('<br>')+'</div>':'')+
+ '<div class="sh-l">Moves to tomorrow</div>'+(m.nt.length||m.g.some(function(g){return !g.d})?'<div class="sh-mu">'+m.nt.map(esc).concat(m.g.filter(function(g){return !g.d}).map(function(g){return 'Goal: '+esc(g.t)})).join('<br>')+'</div>':'<div class="sh-mu">Nothing. You finished it all.</div>')+'</div>'}
+function endAt(ts){var s=S();if(!s)return;var cd=bkCode();
+ if(s.brk){if(ts>s.brk){if(cd)entry({name:bkLabel(s.bk),k:cd.k,ent:[]},s.brk,ts);s.bt=(s.bt||0)+ts-s.brk}s.brk=0;s.bk=null}
+ var a=find(s.act);if(a&&a.cur){if(ts>a.cur){a.seg.push([a.cur,ts]);entry(a,a.cur,ts);a.st='d';a.dn=ts}a.cur=0}s.act='';
+ var pl=0,ac=0,dn=[],nt=[];s.steps.forEach(function(x){var w=wk(x,ts);ac+=w;if(x.src==='s')pl+=x.pm||0;if(x.st==='d'||w>=3e4)dn.push({n:x.name,p:x.src==='s'?x.pm||0:0,a:Math.round(w/6e4),ok:x.st==='d'?1:0});if(x.st!=='d')nt.push(x.name)});
+ var gl=s.goals||[],pe=pEnd(s),sm={d:s.d,i:s.t0,o:ts,pl:pl,ac:Math.round(ac/6e4),br:Math.round((s.bt||0)/6e4),rows:dn,nt:nt,g:gl,df:pe?Math.round((ts-pe)/6e4):null,late:s.off||0};
+ db.shSum=sm;db.shCarry={d:s.d,items:nt,goals:gl.filter(function(g){return !g.d}).map(function(g){return g.t})};
+ db.shLog=(db.shLog||[]).filter(function(l){return l.d!==s.d}).concat([{d:s.d,w:sm.ac,late:sm.late}]).slice(-120);
+ db.shDay=freeze(s);db.shift=null;view='main';save();draw();toast('Shift ended: '+dn.filter(function(r){return r.ok}).length+' done, '+dmin(ac)+' worked.')}
+function endShift(){var s=S();if(!s)return;var act=find(s.act);if(act&&!act.k)return toast('Choose what kind of work the current step is first');view='end';draw()}
+function endGo(){var s=S(),now=Date.now(),ts=finTs(ID('sh-out').value);if(ts==null)return toast('Enter your clock-out time');if(ts>now+3e4)return toast('That time is still ahead');if(ts>now)ts=now;var m=lastAct(s);if(ts<m&&m-ts<6e4)ts=m;if(ts<m)return toast('That is before your last activity at '+hm(m));endAt(ts)}
+function vEnd(){var s=S(),now=Date.now(),tot=0;s.steps.forEach(function(x){tot+=wk(x,now)});var dn=s.steps.filter(function(x){return x.st==='d'}).length;
+ return head('End shift')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Clocked out at</div><input type="time" id="sh-out" value="'+fm(nowM(now))+'"><div class="sh-note" style="margin-top:10px">Tapped late? Change the time. Worked so far: '+dmin(tot)+' \u00b7 '+dn+' step'+(dn===1?'':'s')+' done. A step in progress is saved up to your clock-out time.</div><div class="sh-row"><button type="button" class="btn p sh-go" data-a="endgo">End shift</button><button type="button" class="btn" data-a="endno">Cancel</button></div></div>'}
+function vIn(){var s=S();return head('Edit clock-in')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Clocked in at</div><input type="time" id="sh-in" value="'+fm(nowM(s.t0))+'"><div class="sh-note" style="margin-top:10px">Use this if you tapped Start late or early. Your first step\u2019s time in the timesheet moves with it.</div><div class="sh-row"><button type="button" class="btn p sh-go" data-a="insave">Save</button><button type="button" class="btn" data-a="inno">Cancel</button></div></div>'}
+function inSave(){var s=S(),ts=finTs(ID('sh-in').value),now=Date.now();if(ts==null)return toast('Enter a time');if(ts>now)ts-=864e5;if(now-ts>20*36e5)return toast('That is too long ago');
+ var f=null,fs=0;s.steps.forEach(function(x){var a=x.seg.length?x.seg[0][0]:x.cur;if(a&&(!f||a<fs)){f=x;fs=a}});
+ if(f){if(f.seg.length){if(f.seg[0][1]<=ts+15000)return toast('That is after your first step ended');f.seg[0][0]=ts;reent(f)}else f.cur=ts}
+ UB=bf();var o=s.off||0;s.t0=ts;s.off=offFor(s.d,ts);var dl=s.off-o;if(dl){s.steps.forEach(function(x){if(x.src==='s'&&x.st==='p'&&x.ps){x.ps=fm(mins(x.ps)+dl);x.pe=fm(mins(x.pe)+dl)}});if(s.pe0)s.pe0=fm(mins(s.pe0)+dl)}
+ view='main';save();draw();toast('Clock-in is now '+hm(ts),UB)}
+function staleChk(s){var now=Date.now();return(s.d!==prToday()||now-s.t0>14*36e5)&&!(s.ack&&now-s.ack<6*36e5)}
+function vStale(){var s=S(),l=lastAct(s),p=pEnd(s),g=p&&p>l&&p<Date.now()?p:l;return head('Still clocked in?')+'<div class="sh-b"><div class="sh-note">You clocked in '+fd(tsIso(clk(s.t0)))+' at '+hm(s.t0)+' and the shift is still open. When did you stop working?</div><div class="sh-l">I stopped at</div><input type="datetime-local" id="sh-so" value="'+dtl(g)+'"><div class="sh-mu" style="margin-top:6px">Last recorded activity: '+hm(l)+'. Time after your stop time is not counted.</div><div class="sh-row"><button type="button" class="btn p sh-go" data-a="stalego">End shift at that time</button></div><button type="button" class="btn sh-add" data-a="staleno">I am still working</button></div>'}
+function staleGo(){var s=S(),ts=new Date(ID('sh-so').value).getTime(),now=Date.now();if(isNaN(ts))return toast('Enter the date and time');if(ts>now+6e4)return toast('That time is still ahead');if(ts>now)ts=now;var m=lastAct(s);if(ts<m&&m-ts<6e4)ts=m;if(ts<m)return toast('That is before your last activity at '+hm(m));endAt(ts)}
+var DGs=null;
+function dgDown(e){var h=e.target.closest&&e.target.closest('[data-dg]');if(!h)return;var row=h.closest('[data-row]');if(!row)return;e.preventDefault();DGs={id:h.dataset.dg,row:row,list:row.parentNode};row.classList.add('sh-drag');try{h.setPointerCapture(e.pointerId)}catch(x){}
+ h.onpointermove=function(ev){var el=document.elementFromPoint(ev.clientX,ev.clientY),r=el&&el.closest&&el.closest('[data-row]');if(!r||r===DGs.row||r.parentNode!==DGs.list)return;var b=r.getBoundingClientRect();DGs.list.insertBefore(DGs.row,ev.clientY<b.top+b.height/2?r:r.nextSibling)};
+ h.onpointerup=h.onpointercancel=function(){h.onpointermove=h.onpointerup=h.onpointercancel=null;var ids=[].map.call(DGs.list.querySelectorAll('[data-row]'),function(r){return r.dataset.row});DGs=null;reorder(ids)}}
+function reorder(ids){var s=S(),q=s.steps.filter(function(x){return x.st==='p'&&x.id!==s.act}),cur=q.map(function(x){return x.id});if(ids.join()===cur.join())return draw();UB=bf();
+ var slots=q.map(function(x){return s.steps.indexOf(x)}),by={};q.forEach(function(x){by[x.id]=x});ids.forEach(function(id,i){s.steps[slots[i]]=by[id];by[id].gp=0});save();draw();toast('Order changed',UB)}
 
 /* ----- rendering ----- */
 function dom(){var p=ID('shPan');if(p)return p;
  var w=document.createElement('div');w.innerHTML='<button type="button" id="shTab" aria-label="Work shift"><i class="sh-dot"></i><span>Shift</span></button><aside id="shPan" aria-label="Work shift" hidden></aside>';
  while(w.firstChild)document.body.appendChild(w.firstChild);
  ID('shTab').onclick=function(){UI.open=true;saveUI();draw()};
- ID('shPan').addEventListener('click',onClick);ID('shPan').addEventListener('change',onChange);
+ ID('shPan').addEventListener('click',onClick);ID('shPan').addEventListener('change',onChange);ID('shPan').addEventListener('pointerdown',dgDown);ID('shPan').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='sh-cki'){e.preventDefault();ckAdd((ID('shPan').querySelector('[data-a=ckadd]')||{dataset:{}}).dataset.id)}});
  return ID('shPan')}
-function codeOpts(cur,blank){return (blank?'<option value="">Choose task type</option>':'')+tsCodes().map(function(c){return '<option value="'+esc(c.k)+'"'+(c.k===cur?' selected':'')+'>'+esc(c.k)+' \u00b7 '+esc(c.n)+'</option>'}).join('')}
+function codeOpts(cur,blank){return (blank?'<option value="">Choose one</option>':'')+tsCodes().map(function(c){return '<option value="'+esc(c.k)+'"'+(c.k===cur?' selected':'')+'>'+esc(c.n)+'</option>'}).join('')}
 function head(sub){return '<div class="sh-h"><b>Work shift</b><span class="sh-sub">'+sub+'</span><button type="button" class="sh-x" data-a="min" aria-label="Collapse panel" title="Collapse">\u203a</button></div>'}
 function vIdle(){var i=prToday(),d=tsDt(i),pl=plan(i),cl=null;try{cl=schAt(i)}catch(e){}
- return head(DN[d.getDay()]+' '+fd(i))+'<div class="sh-b"><div class="sh-l">Today\u2019s plan</div>'+(cl?'<div class="sh-note">'+esc(cl.n||'Closed today')+' \u00b7 you can still start a shift.</div>':'')+
+ return head(DN[d.getDay()]+' '+fd(i))+'<div class="sh-b">'+sumHTML()+statsHTML()+'<div class="sh-l">Today\u2019s plan</div>'+(cl?'<div class="sh-note">'+esc(cl.n||'Closed today')+' \u00b7 you can still start a shift.</div>':'')+
  (pl.length?'<div class="sh-list">'+pl.map(function(x){return '<div class="sh-i"><span class="sh-tm">'+t12(x.ps)+'</span><span class="sh-nm">'+esc(x.name)+'</span><span class="sh-mu">'+x.pm+' min</span></div>'}).join('')+'</div>':'<div class="sh-note">No blocks planned today. Start anyway and add tasks as you go.</div>')+
- '<label class="sh-ck"><input type="checkbox" data-o="cd"'+(PF().cd?' checked':'')+'> Countdown for each step</label><label class="sh-ck"><input type="checkbox" data-o="next"'+(PF().next?' checked':'')+'> Start the next step automatically</label><label class="sh-ck"><input type="checkbox" data-o="move"'+(PF().move?' checked':'')+'> Move on when a countdown ends</label>'+
+ prev(pl,i)+goalsHTML()+'<label class="sh-ck"><input type="checkbox" data-o="cd"'+(PF().cd?' checked':'')+'> Countdown for each step</label><label class="sh-ck"><input type="checkbox" data-o="next"'+(PF().next?' checked':'')+'> Start the next step automatically</label><label class="sh-ck"><input type="checkbox" data-o="move"'+(PF().move?' checked':'')+'> Move on when a countdown ends</label>'+
  '<button type="button" class="btn p sh-go" data-a="start">Start work shift</button><div class="sh-mu" style="margin-top:8px">Each step you complete is added to your timesheet with its start and end time.</div></div>'}
-function vRun(){var s=S(),now=Date.now(),act=find(s.act),tot=0;s.steps.forEach(function(x){tot+=wk(x,now)});var out='';
- out+=head('Started '+hm(s.t0))+'<div class="sh-b"><div class="sh-strip"><div><span>Shift</span><b id="sh-el">'+dur(now-s.t0)+'</b></div><div><span>Worked</span><b id="sh-wk">'+dmin(tot)+'</b></div><button type="button" class="btn" data-a="end">End shift</button></div>';
- if(s.brk)out+='<div class="sh-now sh-brk"><div class="sh-l">On a break</div><div class="sh-t" id="sh-b">'+dur(now-s.brk)+'</div><button type="button" class="btn p sh-go" data-a="resume">End break</button></div>';
+function vRun(){var s=S(),now=Date.now(),act=find(s.act),tot=0,R=rows(s,now),RM={};R.forEach(function(r){RM[r.id]=r});s.steps.forEach(function(x){tot+=wk(x,now)});var out='';
+ out+=head('Started '+hm(s.t0))+'<div class="sh-b"><div class="sh-strip"><div><span>Shift</span><b id="sh-el">'+dur(now-s.t0)+'</b></div><div><span>Worked</span><b id="sh-wk">'+dmin(tot)+'</b></div><button type="button" class="btn" data-a="end">End shift</button></div><div class="sh-mu" style="margin:-4px 0 8px">Clocked in '+hm(s.t0)+' <button type="button" class="sh-lk2" data-a="editin">Edit</button></div>'+info(s,R)+goalRunHTML(s);
+ if(s.brk){var pz=s.bk&&s.bk.kind==='pause';out+='<div class="sh-now sh-brk"><div class="sh-l">'+(pz?'Paused':'On a break')+(s.bk&&!pz?' \u00b7 '+bkLabel(s.bk):'')+(pz&&s.bk.why?' \u00b7 '+esc(s.bk.why):'')+'</div><div class="sh-t" id="sh-b">'+dur(now-s.brk)+'</div><div class="sh-cd" id="sh-bc"></div><div class="sh-mu" style="text-align:center">Your step timer is frozen and later times move back.</div><button type="button" class="btn p sh-go" data-a="resume">'+(pz?'Resume':'End break')+'</button></div>'}
  else if(act&&act.st==='a'){var cm=act.cd?act.cd.m:(cdc?'custom':'off');
-  out+='<div class="sh-now"><div class="sh-l">Now</div><div class="sh-big">'+esc(act.name)+'</div><div class="sh-mu">'+(act.ps?t12(act.ps)+' to '+t12(act.pe)+' planned':'Added task')+(act.seg.length?' \u00b7 resumed':'')+'</div>'+
-  '<div class="sh-t" id="sh-t">'+dur(wk(act,now))+'</div><div class="sh-cd" id="sh-cd"></div>'+
-  '<select data-k="'+act.id+'" aria-label="Task type">'+codeOpts(act.k,!act.k)+'</select>'+
+  out+='<div class="sh-now"><div class="sh-l">Now<button type="button" class="sh-ic sh-dots" data-a="menu" data-id="'+act.id+'" aria-label="More options" title="More options" style="float:right;margin:-6px -4px 0 0">\u22ef</button></div>'+(MN===act.id?menuHTML(act):'')+'<div class="sh-big">'+esc(act.name)+'</div><div class="sh-mu">'+(act.src==='s'&&act.ps?t12(act.ps)+' to '+t12(act.pe)+' planned':'Added task')+(act.seg.length?' \u00b7 resumed':'')+'</div>'+
+  '<div class="sh-t" id="sh-t">'+dur(wk(act,now))+'</div><div class="sh-cd" id="sh-cd"></div><div class="sh-plus"><button type="button" class="btn" data-a="plus" data-m="5" data-id="'+act.id+'">+5 min</button><button type="button" class="btn" data-a="plus" data-m="10" data-id="'+act.id+'">+10 min</button></div>'+liveHTML(act)+ckHTML(act)+
+  (act.k?'':'<div class="sh-l">What kind of work is this?</div><select data-k="'+act.id+'" aria-label="Kind of work">'+codeOpts(act.k,true)+'</select>')+
   '<select data-cdm="'+act.id+'" aria-label="Countdown"><option value="off"'+(cm==='off'?' selected':'')+'>No countdown</option>'+(act.pm>0?'<option value="len"'+(cm==='len'?' selected':'')+'>Planned length ('+act.pm+' min)</option>':'')+(act.pe?'<option value="until"'+(cm==='until'?' selected':'')+'>Until scheduled end ('+t12(act.pe)+')</option>':'')+'<option value="custom"'+(cm==='custom'?' selected':'')+'>Custom minutes</option></select>'+
   (cm==='custom'?'<div class="sh-row"><input data-cdv inputmode="decimal" placeholder="Minutes" value="'+(act.cd&&act.cd.v?act.cd.v:'')+'"><button type="button" class="btn" data-a="cdset" data-id="'+act.id+'">Set</button></div>':'')+
-  '<div class="sh-row"><button type="button" class="btn p sh-go" data-a="done" data-id="'+act.id+'">Complete</button><button type="button" class="btn" data-a="brk">Break</button></div></div>'}
+  '<div class="sh-row"><button type="button" class="btn p sh-go" data-a="done" data-id="'+act.id+'">Complete</button><button type="button" class="btn" data-a="brk">Break or pause</button></div></div>'}
  else{var nx=pend()[0];out+='<div class="sh-now sh-idle">'+(nx?'<div class="sh-l">Ready</div><div class="sh-big">'+esc(nx.name)+'</div><button type="button" class="btn p sh-go" data-a="begin" data-id="'+nx.id+'">Start this step</button>':'<div class="sh-l">Schedule done</div><div class="sh-big">Nothing left on your list</div><div class="sh-mu">Add a task to keep going, or end your shift.</div>')+'<button type="button" class="btn" data-a="brk" style="margin-top:8px;width:100%">Take a break</button></div>'}
  var q=pend().filter(function(x){return x.id!==s.act});
- if(q.length)out+='<div class="sh-l">Up next</div><div class="sh-list">'+q.map(function(x){return '<div class="sh-i"><span class="sh-tm">'+(x.ps?t12(x.ps):'')+'</span><span class="sh-nm">'+esc(x.name)+(wk(x,now)>=30000?'<small>Paused \u00b7 '+dmin(wk(x,now))+' so far</small>':'')+(x.src==='a'&&wk(x,now)<30000?'<small>Added by you</small>':'')+'</span><button type="button" class="sh-sm" data-a="now" data-id="'+x.id+'"'+(s.brk?' disabled':'')+'>Do now</button><button type="button" class="sh-ic" data-a="skip" data-id="'+x.id+'" aria-label="Skip" title="Skip">\u00d7</button></div>'}).join('')+'</div>';
- out+='<button type="button" class="btn sh-add" data-a="add">+ Add a task</button>';
+ if(q.length)out+='<div class="sh-l">Up next</div><div class="sh-list">'+q.map(function(x){return '<div class="sh-i'+(MN===x.id?' mn':'')+'" data-row="'+x.id+'"><span class="sh-dg" data-dg="'+x.id+'" title="Drag to reorder">⋮</span><span class="sh-tm" data-tm="'+x.id+'">'+(RM[x.id]?hm(RM[x.id].s):'')+'</span><span class="sh-nm">'+esc(x.name)+(wk(x,now)>=30000?'<small>Paused \u00b7 '+dmin(wk(x,now))+' so far</small>':'')+(x.src==='a'&&wk(x,now)<30000?'<small>Added by you</small>':'')+((x.ck||[]).length?'<small>'+x.ck.length+' checklist item'+(x.ck.length===1?'':'s')+'</small>':'')+'</span><button type="button" class="sh-ic sh-dots" data-a="menu" data-id="'+x.id+'" aria-label="More options" title="More options">\u22ef</button>'+(MN===x.id?menuHTML(x):'')+'</div>'}).join('')+'</div>';
+ out+='<button type="button" class="btn sh-add" data-a="add">+ Add a task</button><button type="button" class="btn sh-add" data-a="early" style="margin-top:8px">I need to finish earlier</button><button type="button" class="btn sh-add" data-a="forgot" style="margin-top:8px">I forgot to press Break</button>';
  var dn=s.steps.filter(function(x){return x.st==='d'}),sk=s.steps.filter(function(x){return x.st==='x'});
  if(dn.length)out+='<div class="sh-l">Done</div><div class="sh-list">'+dn.map(function(x){var a=x.seg.length?x.seg[0][0]:x.dn,b=x.seg.length?x.seg[x.seg.length-1][1]:x.dn;return '<div class="sh-i sh-d"><span class="sh-tm">'+hm(a)+'</span><span class="sh-nm">'+esc(x.name)+'<small>'+hm(a)+' to '+hm(b)+' \u00b7 '+dmin(wk(x,now))+'</small></span><button type="button" class="sh-sm" data-a="undo" data-id="'+x.id+'">Undo</button></div>'}).join('')+'</div><a class="sh-lk" href="#time">Open timesheet</a>';
  if(sk.length)out+='<div class="sh-l">Skipped</div><div class="sh-list">'+sk.map(function(x){return '<div class="sh-i sh-d"><span class="sh-nm">'+esc(x.name)+'</span><button type="button" class="sh-sm" data-a="unskip" data-id="'+x.id+'">Restore</button></div>'}).join('')+'</div>';
  return out+'</div>'}
-function vAdd(){var s=S(),q=pend().filter(function(x){return x.id!==s.act}),rc=db.shRecent||[],cs=tsCodes();
- return head('Add a task')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Pick a task</div><select id="sh-pick"><option value="">Choose, or make one up below</option>'+
- (q.length?'<optgroup label="Still on your list">'+q.map(function(x){return '<option value="s:'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</optgroup>':'')+
- (rc.length?'<optgroup label="Recent">'+rc.map(function(x,i){return '<option value="r:'+i+'">'+esc(x.n)+'</option>'}).join('')+'</optgroup>':'')+
- '<optgroup label="Task types">'+cs.filter(function(c){return c.w&&c.k!=='EXTRA'}).map(function(c){return '<option value="k:'+esc(c.k)+'">'+esc(c.n)+'</option>'}).join('')+'</optgroup></select>'+
- '<div class="sh-l">Or make one up</div><input id="sh-n" placeholder="What are you doing?" maxlength="80"><div class="sh-l">Task type</div><select id="sh-k">'+codeOpts('EXTRA',false)+'</select>'+
- '<div id="sh-ex"><div class="sh-l">Why was this extra?</div><input id="sh-wy" placeholder="Required for Extra" maxlength="200"><div class="sh-l">Could it have been avoided?</div><select id="sh-av"><option value="">Choose</option><option value="1">Yes</option><option value="0">No</option></select></div>'+
- '<div class="sh-l">Planned minutes <span class="sh-mu">(optional, used for a countdown)</span></div><input id="sh-pm" inputmode="numeric" placeholder="e.g. 20">'+
- '<div class="sh-l" id="sh-wl">When</div><select id="sh-when"><option value="now">'+(s.brk?'Next, after my break':'Start it now, before my next step')+'</option><option value="end">Add to the end of my list</option></select>'+
- '<div class="sh-row"><button type="button" class="btn p sh-go" data-a="addgo">Add task</button><button type="button" class="btn" data-a="addno">Cancel</button></div></div>'}
-function draw(){var p=dom(),tab=ID('shTab'),s=S();
+function vAdd(){var s=S();return head('Add a task')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Name</div><input id="sh-n" list="sh-dl" placeholder="What are you doing?" maxlength="80" autocomplete="off"><datalist id="sh-dl">'+namesList().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist><div class="sh-l">How long? <span class="sh-mu">(minutes, optional)</span></div><input id="sh-pm" inputmode="numeric" placeholder="e.g. 20"><div class="sh-row"><button type="button" class="btn p sh-go" data-a="addgo" data-w="now">'+(s.brk?'Add as next':'Start now')+'</button><button type="button" class="btn" data-a="addgo" data-w="end">Add to my list</button></div><button type="button" class="btn sh-add" data-a="addno">Cancel</button></div>'}
+function draw(){var p=dom(),tab=ID('shTab'),s=S();if(s&&view==='main'&&staleChk(s)){view='stale';UI.open=true}
  tab.classList.toggle('run',!!s&&!s.brk);tab.classList.toggle('brk',!!s&&!!s.brk);tab.hidden=!!UI.open;p.hidden=!UI.open;
- if(UI.open){var a=document.activeElement,keep=a&&p.contains(a)&&a.id?a.id:'';p.innerHTML=!s?vIdle():view==='add'?vAdd():vRun();if(view==='add')exToggle();if(s&&view!=='add')tick();if(keep&&ID(keep)&&view==='add')try{ID(keep).focus()}catch(e){}}
- if(s&&!tickId)tickId=setInterval(tick,1000)}
+ if(UI.open){var a=document.activeElement,keep=a&&p.contains(a)&&a.id?a.id:'';p.innerHTML=!s?vIdle():view==='add'?vAdd():view==='early'?vEarly():view==='brk'?vBrk():view==='forgot'?vForgot():view==='len'?vLen():view==='end'?vEnd():view==='in'?vIn():view==='stale'?vStale():vRun();if(view==='add')exToggle();if(view==='early'&&s)earlySum();if(s&&view!=='add')tick();if(keep&&ID(keep)&&view==='add')try{ID(keep).focus()}catch(e){}}
+ if(s&&!tickId)tickId=setInterval(tick,1000);refreshOthers()}
 function exToggle(){var k=ID('sh-k'),x=ID('sh-ex');if(k&&x)x.hidden=k.value!=='EXTRA'}
 function onClick(e){var t=e.target.closest('button');if(!t)return;var a=t.dataset.a,id=t.dataset.id;if(!a)return;
  if(a==='min'){UI.open=false;saveUI();draw();return}
  if(a==='start')return start();
+ if(a==='plus')return plus(id,+t.dataset.m);
+ if(a==='open'){go(t.dataset.p);if(innerWidth<=600){UI.open=false;saveUI();draw()}return}
+ if(a==='ckadd')return ckAdd(id);
+ if(a==='ckdel'){var cx=find(id);if(cx){UB=bf();cx.ck.splice(+t.dataset.j,1);ckSave(cx);save();draw();toast('Removed from the checklist',UB)}return}
+ if(a==='sumx'){db.shSum=null;save();draw();return}
+ if(a==='editin'){view='in';draw();return}
+ if(a==='inno'){view='main';draw();return}
+ if(a==='insave')return inSave();
+ if(a==='endgo')return endGo();
+ if(a==='endno'){view='main';draw();return}
+ if(a==='stalego')return staleGo();
+ if(a==='staleno'){S().ack=Date.now();view='main';save();draw();return}
  if(a==='end')return endShift();
  if(a==='done')return complete(id);
- if(a==='brk')return brk();
+ if(a==='brk'){if(S().brk)return;if(!bkCode())return toast('Add a break task type in your timesheet task list first');B={kind:'lunch',len:30};view='brk';draw();return}
+ if(a==='bkgo')return bkGo();
+ if(a==='bkno'){view='main';draw();return}
+ if(a==='forgot'){F=null;view='forgot';draw();return}
+ if(a==='fgadd')return forgotAdd();
+ if(a==='fgno'){F=null;view='main';draw();return}
  if(a==='resume')return resume();
  if(a==='begin'){var st=find(id);if(st&&!S().brk){begin(st);save();draw()}return}
  if(a==='now'){var st2=find(id);if(st2&&startNow(st2)){save();draw()}return}
@@ -3979,10 +4165,27 @@ function onClick(e){var t=e.target.closest('button');if(!t)return;var a=t.datase
  if(a==='unskip'){var st4=find(id);if(st4){st4.st='p';save();draw()}return}
  if(a==='undo')return undo(id);
  if(a==='cdset'){var st5=find(id),v=parseFloat(String(($$(ID('shPan'),'[data-cdv]')||{}).value||'').replace(',','.'));if(!st5)return;if(!(v>0))return toast('Enter the minutes');setCd(st5,'custom',v);cdc=false;save();draw();return}
+ if(a==='early'){E=null;view='early';draw();return}
+ if(a==='earlyno'){E=null;view='main';draw();return}
+ if(a==='earlyok')return earlyApply();
+ if(a==='earlyfit'){if(E)earlyFit();draw();return}
+ if(a==='earlydrop'){if(E)earlyDrop();draw();return}
+ if(a==='earlyclr'){var s9=S();if(s9)delete s9.fin;E=null;view='main';save();draw();return}
  if(a==='add'){view='add';draw();return}
  if(a==='addno'){view='main';draw();return}
- if(a==='addgo')return addGo()}
-function onChange(e){var t=e.target,s=S();
+ if(a==='addgo')return addGo(t.dataset.w||'now');
+ if(a==='menu'){MN=MN===id?'':id;draw();return}
+ if(a==='m-now'){MN='';var m1=find(id);if(m1){if(S().brk){draw();return toast('End your break first')}if(startNow(m1))save()}draw();return}
+ if(a==='m-later'){MN='';UB=bf();moveLater(id);save();draw();return}
+ if(a==='m-skip'){MN='';UB=bf();skipToday(id);save();draw();return}
+ if(a==='m-len'){MN='';LN=id;view='len';draw();return}
+ if(a==='lensave')return lenSave();
+ if(a==='lenno'){LN='';view='main';draw();return}}
+function onChange(e){var t=e.target,s=S();if(view==='early'&&earlyChange(t))return;
+ if(t.dataset.ck&&s){var cs=find(t.dataset.ck),cj=cs&&cs.ck[+t.dataset.j];if(cj){cj.d=t.checked?1:0;save();draw()}return}
+ if(t.dataset.gl!==undefined&&s){var gg=(s.goals||[])[+t.dataset.gl];if(gg){gg.d=t.checked?1:0;save();draw()}return}
+ if(t.id==='sh-bk'){B={kind:t.value,len:BKD[t.value]};draw();return}
+ if(t.id==='sh-fk'){F={kind:t.value,a:(ID('sh-fa')||{}).value,b:(ID('sh-fb')||{}).value};draw();return}
  if(t.dataset.o){PF()[t.dataset.o]=t.checked?1:0;save();return}
  if(t.dataset.k&&s){var st=find(t.dataset.k);if(st){st.k=t.value;if(t.value){(db.shMap=db.shMap||{})[st.name.toLowerCase()]=t.value}save();draw()}return}
  if(t.dataset.cdm&&s){var st2=find(t.dataset.cdm);if(!st2)return;if(t.value==='custom'){cdc=true;draw();return}cdc=false;setCd(st2,t.value);save();draw();return}
@@ -3992,15 +4195,13 @@ function onChange(e){var t=e.target,s=S();
   else if(v[0]==='r'){var r=(db.shRecent||[])[+v.slice(2)];if(r){n.value=r.n;k.value=r.k;pm.value=r.pm||''}}
   else{var c=tsCodes().filter(function(c){return c.k===v.slice(2)})[0];if(c){n.value=c.n;k.value=c.k;pm.value=''}}
   exToggle()}}
-function addGo(){var pan=ID('shPan'),n=ID('sh-n').value.trim(),k=ID('sh-k').value,pm=Math.max(0,Math.round(parseFloat(ID('sh-pm').value)||0)),when=ID('sh-when').value,stp=pan.dataset.step&&find(pan.dataset.step);
- if(stp&&n===stp.name){if(S().brk){view='main';draw();return toast('End your break first')}startNow(stp);view='main';save();draw();return}
- if(!n){var c=tsCodes().filter(function(c){return c.k===k})[0];n=c?c.n:''}
- if(!n)return toast('Pick a task or type a name');if(!k)return toast('Choose a task type');
- var why='',av='';if(k==='EXTRA'){why=ID('sh-wy').value.trim();av=ID('sh-av').value;if(!why)return toast('Say why this was extra');if(av==='')return toast('Choose whether it could have been avoided');av=+av}
- addTask({name:n.slice(0,80),k:k,pm:pm,why:why,av:av,where:when});view='main';save();draw()}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&view==='add'&&UI.open){var p=ID('shPan');if(p&&p.contains(document.activeElement)){view='main';draw()}}});
+function addGo(when){var n=ID('sh-n').value.trim().slice(0,80),pm=Math.max(0,Math.round(parseFloat(String(ID('sh-pm').value||'').replace(',','.'))||0));if(!n)return toast('Type a name');
+ var q=pend().filter(function(x){return x.name.toLowerCase()===n.toLowerCase()})[0];
+ if(q&&when==='now'){if(S().brk){view='main';draw();return toast('End your break first')}if(pm)q.pm=pm;startNow(q);view='main';save();draw();return}
+ var k=guess(n);addTask({name:n,k:k||'EXTRA',pm:pm,why:k?'':'Added during shift: '+n,av:k?'':0,where:when==='end'?'end':'now'});view='main';save();draw()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&view!=='main'&&UI.open){var p=ID('shPan');if(p&&p.contains(document.activeElement)){view='main';draw()}}});
 window.shOpen=function(){UI.open=true;saveUI();draw()};
-var _r=render;render=function(){_r.apply(this,arguments);if(view!=='add')draw()};
+var _r=render;render=function(){_r.apply(this,arguments);if(view==='main')draw()};
 draw();
 })();
 
