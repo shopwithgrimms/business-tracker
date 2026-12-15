@@ -609,7 +609,7 @@ body.stn-hide #stnRail{display:none}
 .sh-sm{border:1px solid var(--inp);background:var(--cd);color:var(--tx);border-radius:7px;font:500 12px var(--font,Inter),system-ui,sans-serif;padding:4px 8px;cursor:pointer;flex-shrink:0}.sh-sm:hover:not(:disabled){background:var(--hv)}.sh-sm:disabled{opacity:.4;cursor:default}
 .sh-ic{border:0;background:transparent;color:var(--mu);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}.sh-ic:hover{background:var(--hv);color:var(--ert)}
 .sh-ck{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px}
-.sh-go{width:100%;min-height:42px;margin-top:12px}.sh-row{display:flex;gap:8px;margin-top:10px}.sh-row .sh-go{margin-top:0}.sh-row input{flex:1}
+.sh-go{width:100%;min-height:42px;margin-top:12px}.sh-row{display:flex;gap:8px;margin-top:10px}.sh-row .sh-go{margin-top:0;width:auto;flex:1 1 auto}.sh-row input{flex:1}#shPan .btn{white-space:nowrap;font-size:13px;padding-left:12px;padding-right:12px}.sh-row .btn:not(.sh-go){flex:0 0 auto}
 .sh-strip{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}.sh-strip>div{flex:1}.sh-strip span{display:block;font-size:12px;color:var(--mu)}.sh-strip b{font-size:18px;font-variant-numeric:tabular-nums}
 .sh-now{border:2px solid var(--btn);border-radius:12px;padding:12px}.sh-brk{border-color:#f59e0b}.sh-idle{border-style:dashed;border-color:var(--bd)}
 .sh-now .sh-l{margin:0 0 4px}.sh-big{font-size:17px;font-weight:600;line-height:1.3}
@@ -687,7 +687,8 @@ var b=document.getElementById('bn');if(b)new MutationObserver(function(){try{loc
 <div class="content"><header class="top"><button class="btn hb" aria-label="Menu" onclick="document.body.classList.toggle('nav')"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="gs" type="search" placeholder="Search SKU, name, customer" onkeydown="if(event.key==='Enter')go('search='+encodeURIComponent(this.value))"></div><span class="sp"></span><button class="btn" id="tlBtn" title="Tools: calculator, shipping, timer, themes, sticky notes, split screen" aria-label="Tools" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sp-lb">Tools</span><b id="tlBadge" hidden></b></button><button class="btn" id="spBtn" title="Split screen: show several pages at once" aria-label="Split screen" onclick="spMenu(event)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg><span class="sp-lb">Split screen</span></button><button class="btn tgl" id="tt" aria-label="Toggle theme" onclick="toggleTheme()"></button></header><main id="main"></main><div id="split" aria-label="Split screen"></div></div></div><div id="mo"></div><div id="cf"></div><div id="toast"></div><div id="wl" role="dialog" aria-modal="true" aria-label="Welcome"></div>
 <script>
 /* ===== Version. To release an update: change APP_VERSION and APP_DATE, and add a new entry at the TOP of APP_NOTES. sw.js never needs to change. ===== */
-const APP_VERSION='1.7.1',APP_DATE='12/14/2026',APP_NOTES=[
+const APP_VERSION='1.8.0',APP_DATE='12/15/2026',APP_NOTES=[
+ {v:'1.8.0',d:'12/15/2026',i:['New Directory page (under Planner). Save your own links in groups you make, each with a title, subtitle, notes and an emoji icon. Pin favorites, search, reorder, and switch between Cards and List. Add a starter set if you like.','Fixed: Reports and Offers sometimes did not show in the menu right after opening the app.']},
  {v:'1.7.1',d:'12/14/2026',i:['Fixed: long titles now wrap in the Work shift panel, pop-up messages, Home, Timesheet and Plan.','Fixed: the Print labels page no longer scrolls sideways on a phone.','Fixed: Add block now starts after your last block, and overlapping blocks no longer show you as behind the moment you clock in.','Fixed: the Shift tab no longer covers the top buttons on a phone.']},
  {v:'1.7.0',d:'12/14/2026',i:['50 themes (25 light, 25 dark) and 32 fonts. Open Tools, then Themes & fonts.']},
  {v:'1.6.6',d:'12/14/2026',i:['Weekly template: every block now has a subtitle and a checklist. Both show on your shift.','Fixed: text is no longer cut off without telling you, and the template no longer redraws while you are typing.']},
@@ -758,7 +759,7 @@ function render(){migrate();applyBiz();
  const h=(()=>{try{return decodeURIComponent(location.hash.slice(1)||'dashboard')}catch(e){return 'dashboard'}})(),pg=h.split('=')[0];
  const mc=inbox().length;$('#nav').innerHTML=NAV.filter(n=>featOn(n[0])).map(n=>`${({inventory:'Manage',money:'Insights',backup:'System'})[n[0]]?'<div class="sl">'+({inventory:'Manage',money:'Insights',backup:'System'})[n[0]]+'</div>':''}<a href="#${n[0]}" class="${n[0]===pg?'on':''}">${n[1]}<span>${n[2]}</span>${n[0]==='messages'&&mc?'<i class="nb">'+mc+'</i>':''}${n[0]==='plan'&&pdue()?'<i class="nb">'+pdue()+'</i>':''}</a>`).join('');document.body.classList.remove('nav');
  const lb=db.lastBackup,ago=lb?Math.floor((Date.now()-lb)/864e5):-1;$('#sf').innerHTML=(ago<0&&!hasData())?'':`<b>${ago<0?'Not backed up yet':ago>7?'Backup overdue':'Backed up'}</b><br>${ago<0?'Save a copy when you have a minute':ago===0?'Last backup today':'Last backup '+ago+' day'+(ago>1?'s':'')+' ago'}`;
- const V={dashboard:vDash,history:vHist,notes:vNotes,labels:vLabels,inventory:vInv,orders:vOrd,plan:vPlan,calendar:vCal,marketing:vMkt,money:vMoney,analytics:vAna,messages:vMsg,assistant:vAsst,backup:vBack,settings:vSet,payouts:vPay,cash:vCash,time:vTime,sched:vSched,backlog:vStock,ochk:vOck,age:vAge,supplies:vSup,issues:vIss,comply:vComp,access:vAcc,ltools:vLtools,kpi:vKpi,reports:()=>vReports(),search:()=>vSearch(h.slice(7))};
+ const V={dashboard:vDash,history:vHist,notes:vNotes,labels:vLabels,inventory:vInv,orders:vOrd,plan:vPlan,calendar:vCal,marketing:vMkt,money:vMoney,analytics:vAna,messages:vMsg,assistant:vAsst,backup:vBack,settings:vSet,payouts:vPay,cash:vCash,time:vTime,sched:vSched,backlog:vStock,ochk:vOck,age:vAge,supplies:vSup,issues:vIss,comply:vComp,access:vAcc,ltools:vLtools,kpi:vKpi,reports:()=>vReports(),directory:()=>vDirectory(),offers:()=>vOffers(),search:()=>vSearch(h.slice(7))};
  sfHours();sfVer();$('#main').innerHTML='';(V[pg]||vDash)();if(noFx)ti();else{window.scrollTo(0,0);fx()}}
 addEventListener('hashchange',()=>render());
 const MOON='<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',SUN='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -2427,10 +2428,6 @@ function tsSave(id){const d=poISO($('#te_d').value);if(!d)return toast('Enter th
 function tsDel(id){sure('Delete this time entry?','It is removed from your timesheet.','Delete',()=>{db.tse=tsE().filter(x=>x.id!==id);save();closeM();vTime()})}
 function tsClose(){const a=TS.a,t=tsTot(a,a);(db.tsd=db.tsd||{})[a]={ts:Date.now(),w:t.work,p:t.plan,x:t.ex,note:($('#tcn').value||'').trim()};save();vTime();toast('Day closed')}
 function tsReopen(){delete (db.tsd||{})[TS.a];save();vTime()}
-function tsCset(i,k,v){const c=tsCodes()[i];if(!c)return;c[k]=k==='n'?(v.trim()||c.n):k==='w'?(v?1:0):k==='b'?Math.max(0,Math.round(+v)||0):v;save();if(k==='w')vTime()}
-function tsCadd(){const k=($('#tc_k').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),n=($('#tc_n').value||'').trim();if(!k||!n)return toast('Enter a short code and a name');if(tsCodes().some(c=>c.k===k))return toast('That code already exists');tsCodes().push({k,n,r:'',w:1,b:0});save();vTime()}
-function tsCdel(i){const c=tsCodes()[i];if(!c||c.k==='EXTRA')return;const u=tsE().filter(e=>e.k===c.k).length;sure('Remove '+esc(c.k)+'?',u?`${u} time entr${u>1?'ies use':'y uses'} it. They keep their time but show without a task name.`:'It is removed from your task list.','Remove',()=>{tsCodes().splice(i,1);save();vTime()})}
-function tsFlagSet(v){prof().ts.flag=Math.max(100,Math.round(+v)||150);save();vTime()}
 function vTime(){const[a,b]=tsRange(),t=tsTot(a,b),cs=tsCodes(),cm={};cs.forEach(c=>cm[c.k]=c);const fl=tsFlag(),d=tsDt(TS.a),dif=t.work-t.plan,dc=(db.tsd||{})[TS.a];
  const lab=TS.v==='day'?DN[d.getDay()]+' '+fd(a):TS.v==='week'?'Week of '+fd(a):TMN[d.getMonth()]+' '+d.getFullYear();
  const stat=(l,v,s)=>`<div class="card stat"><span>${l}</span><b>${v}</b>${s?`<div class="mu" style="font-size:12px;margin-top:4px">${s}</div>`:''}</div>`,pc=(x,y)=>y>0?(x/y*100).toFixed(0)+'%':'—';
@@ -2440,11 +2437,11 @@ function vTime(){const[a,b]=tsRange(),t=tsTot(a,b),cs=tsCodes(),cm={};cs.forEach
  <div class="row" style="margin-bottom:14px"><div class="seg">${['day','week','month'].map(v=>`<button class="${TS.v===v?'on':''}" onclick="tsSet('${v}')">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><button class="btn ib" onclick="tsNav(-1)">←</button><b>${lab}</b><button class="btn ib" onclick="tsNav(1)">→</button><button class="btn" onclick="TS.a=prToday();vTime()">Today</button></div>
  <div class="grid">${stat('Worked',tsH(t.work),t.brk?tsH(t.brk)+' of breaks not counted':'')}${stat('Planned',tsH(t.plan),'From your work plan in Settings')}${stat('Difference',(dif>=0?'+':'-')+tsH(Math.abs(dif)),dif>=0?'Over plan':'Under plan')}${stat('Extra (unplanned)',tsH(t.ex),t.ex?tsH(t.exAv)+' could have been avoided':'')}</div>
  ${TS.v==='day'&&window.shTsHTML?window.shTsHTML(a):''}
- <div class="card pad" style="margin-bottom:16px"><b>How your time is working</b> <span class="mu">For this ${TS.v}</span><div class="grid" style="margin:12px 0 0">${stat('Minutes per listing',mpl,t.lst+' listing'+(t.lst===1?'':'s')+' created')}${stat('Minutes per order',mpo,t.ords+' order'+(t.ords===1?'':'s'))}${stat('Rework rate',pc(t.role.rework,t.work),'Share of worked time')}${stat('Waiting rate',pc(t.role.wait,t.work),'Share of worked time')}${stat('Profit per hour',pph,money(t.profit)+' profit on orders made')}</div><div class="mu" style="font-size:12px;margin-top:10px">Listing, order, rework and waiting time come from each task's type in the task list below.</div></div>
+ <div class="card pad" style="margin-bottom:16px"><b>How your time is working</b> <span class="mu">For this ${TS.v}</span><div class="grid" style="margin:12px 0 0">${stat('Minutes per listing',mpl,t.lst+' listing'+(t.lst===1?'':'s')+' created')}${stat('Minutes per order',mpo,t.ords+' order'+(t.ords===1?'':'s'))}${stat('Rework rate',pc(t.role.rework,t.work),'Share of worked time')}${stat('Waiting rate',pc(t.role.wait,t.work),'Share of worked time')}${stat('Profit per hour',pph,money(t.profit)+' profit on orders made')}</div><div class="mu" style="font-size:12px;margin-top:10px">Listing, order, rework and waiting time come from the type of each task you log.</div></div>
  ${TS.v==='day'?`<div class="card pad" style="margin-bottom:16px"><div class="row"><b style="flex:1">Close the day</b>${dc?'<span class="b ok">Closed</span>':''}</div>${dc?`<div class="mu" style="margin:8px 0">Closed at ${new Date(dc.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}: ${tsH(dc.w)} worked of ${tsH(dc.p)} planned${dc.x?', '+tsH(dc.x)+' extra':''}.${dc.note?' '+esc(dc.note):''}</div><button class="btn" onclick="tsReopen()">Reopen day</button>`:`<div class="mu" style="margin:8px 0">${tsH(t.work)} worked of ${tsH(t.plan)} planned. Closing saves the day's totals.</div><div class="row"><input id="tcn" placeholder="Note about the day (optional)" style="flex:1;min-width:160px"><button class="btn p" onclick="tsClose()">Close the day</button></div>`}</div>`:''}
- <div class="card pad" style="margin-bottom:16px"><b>By task</b>${Object.keys(t.by).length?`<div class="est"><table><tr><th>Task</th><th>Time</th><th>Entries</th><th>Average</th></tr>${Object.keys(t.by).sort((x,y)=>t.by[y].m-t.by[x].m).map(k=>{const y=t.by[k],c=cm[k]||{n:k,b:0},av=y.m/y.n,o=c.b>0&&av>c.b*fl/100;return `<tr><td>${esc(k)} · ${esc(c.n)}</td><td><b>${tsH(y.m)}</b></td><td>${y.n}</td><td style="${o?'color:var(--ert)':''}">${Math.round(av)} min${o?' ⚑':''}</td></tr>`}).join('')}</table></div>`:'<div class="mu" style="margin-top:8px">No time added for this period yet.</div>'}</div>
- <div class="card pad" style="margin-bottom:16px"><b>Entries</b>${rows.map(e=>{const c=cm[e.k],o=tsOver(e,cm);return `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><div class="row"><b style="flex:1">${esc(e.k)} · ${esc(c?c.n:'Task')} · ${tsH(e.m)}</b>${o?`<span class="b er">Over ${fl}% of ${c.b} min</span>`:''}<button class="btn ib" onclick="tsForm('${e.id}')">Edit</button></div><div class="mu" style="font-size:13px">${fd(e.d)}${e.s&&e.e?' · '+esc(e.s)+' to '+esc(e.e):''}${e.n?' · '+esc(e.n):''}${e.k==='EXTRA'?` · Why: ${esc(e.why||'')} · ${e.av?'Avoidable':'Not avoidable'}`:''}</div></div>`}).join('')||'<div class="mu" style="margin-top:8px">Nothing here yet. Add time for work, breaks, or anything else.</div>'}</div>
- <div class="card pad"><b>Task list</b> <span class="mu">Rename, change the type, or set a usual time. Turn off "Counts as work" for breaks.</span><div class="row" style="margin:10px 0"><span class="mu">Flag a task that takes more than</span><input type="number" min="100" style="width:80px" value="${fl}" onchange="tsFlagSet(this.value)"><span class="mu">% of its usual minutes</span></div>${cs.map((c,i)=>`<div style="padding:10px 0;border-top:1px solid var(--bd)"><div class="row"><b style="width:56px">${esc(c.k)}</b><input style="flex:1;min-width:140px" value="${esc(c.n)}" onchange="tsCset(${i},'n',this.value)">${c.k==='EXTRA'?'':`<button class="btn d ib" onclick="tsCdel(${i})">Remove</button>`}</div><div class="row" style="margin-top:6px"><select onchange="tsCset(${i},'r',this.value)">${TSR.map(r=>`<option value="${r[0]}" ${c.r===r[0]?'selected':''}>${r[1]}</option>`).join('')}</select><label class="row" style="gap:4px"><input type="checkbox" ${c.w?'checked':''} onchange="tsCset(${i},'w',this.checked)">Counts as work</label><span class="mu">Usual minutes</span><input type="number" min="0" style="width:70px" value="${c.b||''}" placeholder="0" onchange="tsCset(${i},'b',this.value)"></div></div>`).join('')}<div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><input id="tc_k" placeholder="Code" maxlength="6" style="width:80px"><input id="tc_n" placeholder="Task name" style="flex:1;min-width:140px"><button class="btn" onclick="tsCadd()">Add task</button></div></div>`}
+ <div class="card pad" style="margin-bottom:16px"><b>By task</b>${Object.keys(t.by).length?`<div class="est"><table><tr><th>Task</th><th>Time</th><th>Entries</th><th>Average</th></tr>${Object.keys(t.by).sort((x,y)=>t.by[y].m-t.by[x].m).map(k=>{const y=t.by[k],c=cm[k]||{n:k,b:0},av=y.m/y.n,o=c.b>0&&av>c.b*fl/100;return `<tr><td>${k?esc(k)+' · '+esc(c.n):'Other work'}</td><td><b>${tsH(y.m)}</b></td><td>${y.n}</td><td style="${o?'color:var(--ert)':''}">${Math.round(av)} min${o?' ⚑':''}</td></tr>`}).join('')}</table></div>`:'<div class="mu" style="margin-top:8px">No time added for this period yet.</div>'}</div>
+ <div class="card pad" style="margin-bottom:16px"><b>Entries</b>${rows.map(e=>{const c=cm[e.k],o=tsOver(e,cm);return `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><div class="row"><b style="flex:1">${c?esc(e.k)+' · '+esc(c.n):esc(e.n||'Other work')} · ${tsH(e.m)}</b>${o?`<span class="b er">Over ${fl}% of ${c.b} min</span>`:''}<button class="btn ib" onclick="tsForm('${e.id}')">Edit</button></div><div class="mu" style="font-size:13px">${fd(e.d)}${e.s&&e.e?' · '+esc(e.s)+' to '+esc(e.e):''}${e.n?' · '+esc(e.n):''}${e.k==='EXTRA'?` · Why: ${esc(e.why||'')} · ${e.av?'Avoidable':'Not avoidable'}`:''}</div></div>`}).join('')||'<div class="mu" style="margin-top:8px">Nothing here yet. Add time for work, breaks, or anything else.</div>'}</div>
+`}
 
 /* ---- v10: sample data for the newer pages + replace-everything ---- */
 function sampleExtras(){const td=prToday(),dAgo=n=>tsPlus(td,-n),r2=x=>Math.round(x*100)/100;
@@ -3508,7 +3505,7 @@ cash:{n:'Cash phases',what:'Decides how to use each month\'s cleared cash in a f
  tips:['This is separate from Money flow. It guides decisions, it does not move money.']},
 time:{n:'Timesheet',what:'Records the hours you work and compares them with your planned hours, with measures like minutes per listing, minutes per order, and profit per hour.',
  when:'During or at the end of each work block.',
- steps:['Press Add time and pick a task and how much time you spent.','Switch Day, Week, or Month and use the arrows.','Compare Worked with Planned and see the difference.','Press "Close the day" to save the totals.','Edit the task list at the bottom: rename, set the type (Listing, Order, Rework, Waiting), set usual minutes, or turn off "Counts as work" for breaks.'],
+ steps:['Press Add time and pick a task and how much time you spent.','Switch Day, Week, or Month and use the arrows.','Compare Worked with Planned and see the difference.','Press "Close the day" to save the totals.'],
  ex:[['Order block','Add time: "Orders", 8:20 to 9:00, type Order work. Close the day at 12:00.'],['Break','Mark Break as "Counts as work" off so it does not count.']],
  tips:['The planned hours come from Settings, Hours.']},
 sched:{n:'Schedule',what:'Your repeating weekly plan of blocks for each weekday, plus closure dates. It shows today\'s blocks at the top and marks special days like month-end close.',
@@ -4053,10 +4050,10 @@ function setCd(st,mode,val){var now=Date.now(),end=0;if(mode==='off'){delete st.
 /* ----- shift actions ----- */
 function begin(st){var s=S();s.act=st.id;st.st='a';st.cur=Date.now();if(st.src==='s'&&!st.seg.length){var n0=nowM(st.cur);st.ps=fm(n0);st.pe=fm(n0+(st.pm>0?st.pm:0))}if(PF().cd&&!st.cd)setCd(st,st.pm>0?'len':'off')}
 function start(){if(db.shift)return;var t0=Date.now(),td=prToday(),off=offFor(td,t0),s=db.shift={id:sid(),d:td,t0:t0,off:off,steps:plan(td,off),brk:0,act:'',bt:0,goals:goalsRead()};s.pe0=(function(){var z=s.steps.filter(function(x){return x.src==='s'}).pop();return z?z.pe:''})();db.shDay=null;db.shSum=null;db.shCarry=null;var f=pend()[0];if(f)begin(f);if(s.pe0){var le=lastEnd(rows(s,s.t0));if(le)s.pe0=fm(nowM(le))}view='main';UI.open=true;saveUI();save();draw()}
-function complete(id){var s=S(),st=find(id);if(!st||st.st!=='a')return;if(s.brk)return toast('End your break first');if(!st.k)return toast('Choose what kind of work this is first');
+function complete(id){var s=S(),st=find(id);if(!st||st.st!=='a')return;if(s.brk)return toast('End your break first');
  closeSeg(st);st.st='d';st.dn=Date.now();delete st.cd;s.act='';toast('Done: '+st.name+' \u00b7 '+dmin(wk(st,Date.now())));var nx=pend()[0];if(nx&&PF().next)begin(nx);save();draw()}
 function bkLabel(bk){var k=bk&&bk.kind;return k==='lunch'?'Lunch':k==='short'?'Short break':k==='pause'?'Paused'+(bk.why?': '+bk.why:''):'Break'}
-function bkCode(){return tsCodes().filter(function(c){return !c.w})[0]}
+function bkCode(){var c=tsCodes().filter(function(c){return !c.w})[0];if(!c){c={k:'BRK',n:'Break',r:'',w:0,b:0};tsCodes().push(c)}return c}
 function brk(kind,len,why){var s=S();if(s.brk)return;if(!bkCode())return toast('Add a break task type in your timesheet task list first');var st=find(s.act);if(st)closeSeg(st);s.brk=Date.now();s.bk={kind:kind||'custom',len:len>0?len:0,why:why||'',al:0};view='main';save();draw()}
 function resume(){var s=S();if(!s.brk)return;var cd=tsCodes().filter(function(c){return !c.w})[0],a=s.brk,b=Date.now();if(cd)entry({name:bkLabel(s.bk),k:cd.k,ent:[]},a,b);s.bt=(s.bt||0)+(b-a);s.brk=0;s.bk=null;
  var st=find(s.act);if(st){st.cur=b;if(st.cd&&st.cd.m!=='until')st.cd.end+=b-a}else if(PF().next&&pend()[0])begin(pend()[0]);save();draw()}
@@ -4064,6 +4061,7 @@ function startNow(st){var s=S(),act=find(s.act),arr=s.steps;if(s.brk)return fals
  var i0=arr.indexOf(st);if(i0>=0)arr.splice(i0,1);var ref=act||arr.filter(function(x){return x.st==='p'})[0],idx=ref?arr.indexOf(ref):arr.length;arr.splice(idx,0,st);begin(st);return true}
 function addTask(o){var s=S(),st={id:sid(),name:o.name,k:o.k,pm:o.pm||0,ps:'',pe:'',src:'a',st:'p',seg:[],cur:0,ent:[],why:o.why||'',av:o.av,ck:ckT(o.name).map(function(t){return{t:t,d:0}})};
  if(o.where==='end'){s.steps.push(st);toast('Added to the end of your list')}
+ else if(o.where==='next'){var f0=pend()[0],ix0=f0?s.steps.indexOf(f0):s.steps.length;s.steps.splice(ix0,0,st);toast('Added as your next step')}
  else if(!startNow(st)){var f=pend()[0],idx=f?s.steps.indexOf(f):s.steps.length;s.steps.splice(idx,0,st);toast('Added as your next step (you are on a break)')}
  var r=db.shRecent=(db.shRecent||[]).filter(function(x){return x.n.toLowerCase()!==o.name.toLowerCase()});r.unshift({n:o.name,k:o.k,pm:o.pm||0});db.shRecent=r.slice(0,8)}
 function undo(id){var st=find(id);if(!st)return;db.tse=tsE().filter(function(e){return st.ent.indexOf(e.id)<0});st.ent=[];st.seg=[];st.cur=0;st.st='p';delete st.dn;save();draw();toast('Undone. Its time was removed from the timesheet')}
@@ -4075,7 +4073,7 @@ function tick(){var s=S();if(!s){clearInterval(tickId);tickId=0;return}var now=D
   if(br<=0&&!s.bk.al){s.bk.al=1;save();beep();toast('\u23f0 '+bkLabel(s.bk)+' is over');var pp=ID('shPan');if(pp){pp.classList.add('sh-ring');setTimeout(function(){pp.classList.remove('sh-ring')},3000)}}}
  var a=find(s.act);if(a&&a.st==='a'&&!s.brk){if(t)t.textContent=dur(wk(a,now));
   if(a.cd){var r=a.cd.end-now;if(c){c.textContent=r>0?'Countdown '+dur(r)+' left':'Time is up \u00b7 over by '+dur(-r);c.classList.toggle('sh-over',r<=0)}
-   if(r<=0&&!a.cd.al){a.cd.al=1;save();beep();toast('\u23f0 Time is up: '+a.name);var p=ID('shPan');if(p){p.classList.add('sh-ring');setTimeout(function(){p.classList.remove('sh-ring')},3000)}if(PF().move&&a.k)complete(a.id)}}}}
+   if(r<=0&&!a.cd.al){a.cd.al=1;save();beep();toast('\u23f0 Time is up: '+a.name);var p=ID('shPan');if(p){p.classList.add('sh-ring');setTimeout(function(){p.classList.remove('sh-ring')},3000)}if(PF().move)complete(a.id)}}}}
 
 /* ----- times follow your clock-in: one timeline for the panel, Home and Timesheet ----- */
 /* Done steps use real times. The step in progress ends when its planned length is used up (or now, if it is past that). Every step after it starts when the one before ends, keeping the template's gaps, so a long step pushes the rest later and an early finish pulls them earlier. */
@@ -4168,12 +4166,25 @@ function forgotAdd(){var s=S();if(s.brk)return toast('End your current break fir
  entry({name:bkLabel({kind:kind,why:why}),k:cd.k,ent:[]},a,b);s.bt=(s.bt||0)+(b-a);view='main';F=null;save();draw();toast('Added '+dmin(b-a)+' to your timesheet. Later times moved back.')}
 
 /* ----- three-dot menu: start now, move later, skip today, change length ----- */
-function menuHTML(x){var a=x.st==='a',i=x.id;return '<div class="sh-menu">'+(a?'':'<button type="button" data-a="m-now" data-id="'+i+'">Start this now</button>')+'<button type="button" data-a="m-later" data-id="'+i+'">Move later</button><button type="button" data-a="m-skip" data-id="'+i+'">Skip today</button><button type="button" data-a="m-len" data-id="'+i+'">Change length</button></div>'}
+function menuHTML(x){var a=x.st==='a',i=x.id;return '<div class="sh-menu">'+(a?'':'<button type="button" data-a="m-now" data-id="'+i+'">Start this now</button>')+'<button type="button" data-a="m-later" data-id="'+i+'">Move later</button><button type="button" data-a="m-rep" data-id="'+i+'">Replace with something else</button><button type="button" data-a="m-skip" data-id="'+i+'">Skip today</button><button type="button" data-a="m-len" data-id="'+i+'">Change length</button></div>'}
 function moveLater(id){var s=S(),arr=s.steps,x=find(id);if(!x)return;var i=arr.indexOf(x),j=-1,k;for(k=i+1;k<arr.length;k++)if(arr[k].st==='p'){j=k;break}
  if(j<0)return toast('It is already the last step');
  var was=x.st==='a';if(was){if(s.brk)return toast('End your break first');closeSeg(x);x.st='p';delete x.cd;s.act=''}
  arr.splice(i,1);arr.splice(j,0,x);x.gp=0;if(was){var f=pend()[0];if(f&&f!==x)begin(f)}toast('Moved later',UB)}
 function skipToday(id){var s=S(),x=find(id);if(!x)return;var was=x.st==='a';if(was)closeSeg(x);x.st='x';delete x.cd;if(was){s.act='';var f=pend()[0];if(f&&!s.brk&&PF().next)begin(f)}toast('Skipped for today',UB)}
+var RP='';
+function vRep(){var x=find(RP);if(!x||x.st==='d')return vRun();return head('Replace block')+'<div class="sh-b"><div class="sh-note">Replacing <b>'+esc(x.name)+'</b> for today only. Your weekly schedule is not changed.</div><div class="sh-l" style="margin-top:0">New task</div><input id="sh-rn" list="sh-dl" placeholder="What are you doing instead?" autocomplete="off"><datalist id="sh-dl">'+namesList().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist><div class="sh-l">How long? <span class="sh-mu">(minutes, optional)</span></div><input id="sh-rm" inputmode="numeric" value="'+(x.pm||'')+'"><div class="sh-row"><button type="button" class="btn p sh-go" data-a="repgo">Replace</button><button type="button" class="btn" data-a="repno">Cancel</button></div></div>'}
+function repGo(){var s=S(),x=find(RP),n=(ID('sh-rn')||{value:''}).value.trim();if(!x)return;if(!n)return toast('Type what you are doing instead');
+ var pm=Math.max(0,Math.round(parseFloat(String((ID('sh-rm')||{value:''}).value||'').replace(',','.'))||0)),was=x.st==='a';
+ if(was&&s.brk)return toast('End your break first');
+ UB=bf();if(was){closeSeg(x);s.act=''}delete x.cd;
+ var idx=s.steps.indexOf(x);
+ if(x.seg.length){x.st='d';x.dn=Date.now()}else{s.steps.splice(idx,1)}
+ var ins=x.seg.length?idx+1:idx,k=guess(n),st={id:sid(),name:n,k:k||'EXTRA',pm:pm,ps:'',pe:'',src:'a',st:'p',seg:[],cur:0,ent:[],why:k?'':'Added during shift: '+n,av:k?'':0,ck:ckT(n).map(function(t){return{t:t,d:0}})};
+ s.steps.splice(ins,0,st);
+ var r=db.shRecent=(db.shRecent||[]).filter(function(y){return y.n.toLowerCase()!==n.toLowerCase()});r.unshift({n:n,k:k||'EXTRA',pm:pm});db.shRecent=r.slice(0,8);
+ if(was&&!s.brk)begin(st);
+ RP='';view='main';save();draw();toast('Replaced with '+n,UB)}
 function vLen(){var x=find(LN);if(!x)return vRun();return head('Change length')+'<div class="sh-b"><div class="sh-big" style="margin-bottom:8px">'+esc(x.name)+'</div><div class="sh-l" style="margin-top:0">How long? <span class="sh-mu">(minutes)</span></div><input id="sh-lm" inputmode="numeric" value="'+(x.pm||'')+'"><div class="sh-row"><button type="button" class="btn p sh-go" data-a="lensave">Save</button><button type="button" class="btn" data-a="lenno">Cancel</button></div></div>'}
 function lenSave(){var x=find(LN),v=Math.round(parseFloat(String(ID('sh-lm').value||'').replace(',','.')));if(!x){view='main';return draw()}if(!(v>0))return toast('Enter the minutes');
  x.pm=Math.min(v,720);if(x.src==='s'&&x.ps)x.pe=fm(mins(x.ps)+x.pm);if(x.st==='a'&&x.cd&&x.cd.m==='len')setCd(x,'len');LN='';view='main';save();draw();toast('Length is now '+x.pm+' min')}
@@ -4220,7 +4231,7 @@ function endAt(ts){var s=S();if(!s)return;var cd=bkCode();
  db.shSum=sm;db.shCarry={d:s.d,items:nt,goals:gl.filter(function(g){return !g.d}).map(function(g){return g.t})};
  db.shLog=(db.shLog||[]).filter(function(l){return l.d!==s.d}).concat([{d:s.d,w:sm.ac,late:sm.late}]).slice(-120);
  db.shDay=freeze(s);db.shift=null;view='main';save();draw();toast('Shift ended: '+dn.filter(function(r){return r.ok}).length+' done, '+dmin(ac)+' worked.')}
-function endShift(){var s=S();if(!s)return;var act=find(s.act);if(act&&!act.k)return toast('Choose what kind of work the current step is first');view='end';draw()}
+function endShift(){var s=S();if(!s)return;view='end';draw()}
 function endGo(){var s=S(),now=Date.now(),ts=finTs(ID('sh-out').value);if(ts==null)return toast('Enter your clock-out time');if(ts>now+3e4)return toast('That time is still ahead');if(ts>now)ts=now;var m=lastAct(s);if(ts<m&&m-ts<6e4)ts=m;if(ts<m)return toast('That is before your last activity at '+hm(m));endAt(ts)}
 function vEnd(){var s=S(),now=Date.now(),tot=0;s.steps.forEach(function(x){tot+=wk(x,now)});var dn=s.steps.filter(function(x){return x.st==='d'}).length;
  return head('End shift')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Clocked out at</div><input type="time" id="sh-out" value="'+fm(nowM(now))+'"><div class="sh-note" style="margin-top:10px">Tapped late? Change the time. Worked so far: '+dmin(tot)+' \u00b7 '+dn+' step'+(dn===1?'':'s')+' done. A step in progress is saved up to your clock-out time.</div><div class="sh-row"><button type="button" class="btn p sh-go" data-a="endgo">End shift</button><button type="button" class="btn" data-a="endno">Cancel</button></div></div>'}
@@ -4247,7 +4258,6 @@ function dom(){var p=ID('shPan');if(p)return p;
  ID('shTab').onclick=function(){UI.open=true;saveUI();draw()};
  ID('shPan').addEventListener('click',onClick);ID('shPan').addEventListener('change',onChange);ID('shPan').addEventListener('pointerdown',dgDown);ID('shPan').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='sh-cki'){e.preventDefault();ckAdd((ID('shPan').querySelector('[data-a=ckadd]')||{dataset:{}}).dataset.id)}});
  return ID('shPan')}
-function codeOpts(cur,blank){return (blank?'<option value="">Choose one</option>':'')+tsCodes().map(function(c){return '<option value="'+esc(c.k)+'"'+(c.k===cur?' selected':'')+'>'+esc(c.n)+'</option>'}).join('')}
 function head(sub){return '<div class="sh-h"><b>Work shift</b><span class="sh-sub">'+sub+'</span><button type="button" class="sh-x" data-a="min" aria-label="Collapse panel" title="Collapse">\u203a</button></div>'}
 function vIdle(){var i=prToday(),d=tsDt(i),pl=plan(i),cl=null;try{cl=schAt(i)}catch(e){}
  return head(DN[d.getDay()]+' '+fd(i))+'<div class="sh-b">'+sumHTML()+statsHTML()+'<div class="sh-l">Today\u2019s plan</div>'+(cl?'<div class="sh-note">'+esc(cl.n||'Closed today')+' \u00b7 you can still start a shift.</div>':'')+
@@ -4260,11 +4270,10 @@ function vRun(){var s=S(),now=Date.now(),act=find(s.act),tot=0,R=rows(s,now),RM=
  else if(act&&act.st==='a'){var cm=act.cd?act.cd.m:(cdc?'custom':'off');
   out+='<div class="sh-now"><div class="sh-l">Now<button type="button" class="sh-ic sh-dots" data-a="menu" data-id="'+act.id+'" aria-label="More options" title="More options" style="float:right;margin:-6px -4px 0 0">\u22ef</button></div>'+(MN===act.id?menuHTML(act):'')+'<div class="sh-big">'+esc(act.name)+'</div>'+(act.sub?'<div class="sh-sb">'+esc(act.sub)+'</div>':'')+'<div class="sh-mu">'+(act.src==='s'&&act.ps?t12(act.ps)+' to '+t12(act.pe)+' planned':'Added task')+(act.seg.length?' \u00b7 resumed':'')+'</div>'+
   '<div class="sh-t" id="sh-t">'+dur(wk(act,now))+'</div><div class="sh-cd" id="sh-cd"></div><div class="sh-plus"><button type="button" class="btn" data-a="plus" data-m="5" data-id="'+act.id+'">+5 min</button><button type="button" class="btn" data-a="plus" data-m="10" data-id="'+act.id+'">+10 min</button></div>'+liveHTML(act)+ckHTML(act)+
-  (act.k?'':'<div class="sh-l">What kind of work is this?</div><select data-k="'+act.id+'" aria-label="Kind of work">'+codeOpts(act.k,true)+'</select>')+
   '<select data-cdm="'+act.id+'" aria-label="Countdown"><option value="off"'+(cm==='off'?' selected':'')+'>No countdown</option>'+(act.pm>0?'<option value="len"'+(cm==='len'?' selected':'')+'>Planned length ('+act.pm+' min)</option>':'')+(act.pe?'<option value="until"'+(cm==='until'?' selected':'')+'>Until scheduled end ('+t12(act.pe)+')</option>':'')+'<option value="custom"'+(cm==='custom'?' selected':'')+'>Custom minutes</option></select>'+
   (cm==='custom'?'<div class="sh-row"><input data-cdv inputmode="decimal" placeholder="Minutes" value="'+(act.cd&&act.cd.v?act.cd.v:'')+'"><button type="button" class="btn" data-a="cdset" data-id="'+act.id+'">Set</button></div>':'')+
   '<div class="sh-row"><button type="button" class="btn p sh-go" data-a="done" data-id="'+act.id+'">Complete</button><button type="button" class="btn" data-a="brk">Break or pause</button></div></div>'}
- else{var nx=pend()[0];out+='<div class="sh-now sh-idle">'+(nx?'<div class="sh-l">Ready</div><div class="sh-big">'+esc(nx.name)+'</div>'+(nx.sub?'<div class="sh-sb">'+esc(nx.sub)+'</div>':'')+'<button type="button" class="btn p sh-go" data-a="begin" data-id="'+nx.id+'">Start this step</button>':'<div class="sh-l">Schedule done</div><div class="sh-big">Nothing left on your list</div><div class="sh-mu">Add a task to keep going, or end your shift.</div>')+'<button type="button" class="btn" data-a="brk" style="margin-top:8px;width:100%">Take a break</button></div>'}
+ else{var nx=pend()[0];out+='<div class="sh-now sh-idle">'+(nx?'<div class="sh-l">Ready<button type="button" class="sh-ic sh-dots" data-a="menu" data-id="'+nx.id+'" aria-label="More options" title="More options" style="float:right;margin:-6px -4px 0 0">\u22ef</button></div>'+(MN===nx.id?menuHTML(nx):'')+'<div class="sh-big">'+esc(nx.name)+'</div>'+(nx.sub?'<div class="sh-sb">'+esc(nx.sub)+'</div>':'')+'<button type="button" class="btn p sh-go" data-a="begin" data-id="'+nx.id+'">Start this step</button>':'<div class="sh-l">Schedule done</div><div class="sh-big">Nothing left on your list</div><div class="sh-mu">Add a task to keep going, or end your shift.</div>')+'<button type="button" class="btn" data-a="brk" style="margin-top:8px;width:100%">Take a break</button></div>'}
  var q=pend().filter(function(x){return x.id!==s.act});
  if(q.length)out+='<div class="sh-l">Up next</div><div class="sh-list">'+q.map(function(x){return '<div class="sh-i'+(MN===x.id?' mn':'')+'" data-row="'+x.id+'"><span class="sh-dg" data-dg="'+x.id+'" title="Drag to reorder">⋮</span><span class="sh-tm" data-tm="'+x.id+'">'+(RM[x.id]?hm(RM[x.id].s):'')+'</span><span class="sh-nm">'+esc(x.name)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+(wk(x,now)>=30000?'<small>Paused \u00b7 '+dmin(wk(x,now))+' so far</small>':'')+(x.src==='a'&&wk(x,now)<30000?'<small>Added by you</small>':'')+((x.ck||[]).length?'<small>'+x.ck.length+' checklist item'+(x.ck.length===1?'':'s')+'</small>':'')+'</span><button type="button" class="sh-ic sh-dots" data-a="menu" data-id="'+x.id+'" aria-label="More options" title="More options">\u22ef</button>'+(MN===x.id?menuHTML(x):'')+'</div>'}).join('')+'</div>';
  out+='<button type="button" class="btn sh-add" data-a="add">+ Add a task</button><button type="button" class="btn sh-add" data-a="early" style="margin-top:8px">I need to finish earlier</button><button type="button" class="btn sh-add" data-a="forgot" style="margin-top:8px">I forgot to press Break</button>';
@@ -4272,10 +4281,10 @@ function vRun(){var s=S(),now=Date.now(),act=find(s.act),tot=0,R=rows(s,now),RM=
  if(dn.length)out+='<div class="sh-l">Done</div><div class="sh-list">'+dn.map(function(x){var a=x.seg.length?x.seg[0][0]:x.dn,b=x.seg.length?x.seg[x.seg.length-1][1]:x.dn;return '<div class="sh-i sh-d"><span class="sh-tm">'+hm(a)+'</span><span class="sh-nm">'+esc(x.name)+'<small>'+hm(a)+' to '+hm(b)+' \u00b7 '+dmin(wk(x,now))+'</small></span><button type="button" class="sh-sm" data-a="undo" data-id="'+x.id+'">Undo</button></div>'}).join('')+'</div><a class="sh-lk" href="#time">Open timesheet</a>';
  if(sk.length)out+='<div class="sh-l">Skipped</div><div class="sh-list">'+sk.map(function(x){return '<div class="sh-i sh-d"><span class="sh-nm">'+esc(x.name)+'</span><button type="button" class="sh-sm" data-a="unskip" data-id="'+x.id+'">Restore</button></div>'}).join('')+'</div>';
  return out+'</div>'}
-function vAdd(){var s=S();return head('Add a task')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Name</div><input id="sh-n" list="sh-dl" placeholder="What are you doing?" autocomplete="off"><datalist id="sh-dl">'+namesList().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist><div class="sh-l">How long? <span class="sh-mu">(minutes, optional)</span></div><input id="sh-pm" inputmode="numeric" placeholder="e.g. 20"><div class="sh-row"><button type="button" class="btn p sh-go" data-a="addgo" data-w="now">'+(s.brk?'Add as next':'Start now')+'</button><button type="button" class="btn" data-a="addgo" data-w="end">Add to my list</button></div><button type="button" class="btn sh-add" data-a="addno">Cancel</button></div>'}
+function vAdd(){var s=S();return head('Add a task')+'<div class="sh-b"><div class="sh-l" style="margin-top:0">Name</div><input id="sh-n" list="sh-dl" placeholder="What are you doing?" autocomplete="off"><datalist id="sh-dl">'+namesList().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist><div class="sh-l">How long? <span class="sh-mu">(minutes, optional)</span></div><input id="sh-pm" inputmode="numeric" placeholder="e.g. 20">'+(s.brk?'':'<button type="button" class="btn p sh-go" data-a="addgo" data-w="now">Start now</button>')+'<div class="sh-row"><button type="button" class="btn'+(s.brk?' p':'')+' sh-go" data-a="addgo" data-w="next">Add as next</button><button type="button" class="btn sh-go" data-a="addgo" data-w="end">Add to the end</button></div><button type="button" class="btn sh-add" data-a="addno">Cancel</button></div>'}
 function draw(){var p=dom(),tab=ID('shTab'),s=S();if(s&&view==='main'&&staleChk(s)){view='stale';UI.open=true}
  tab.classList.toggle('run',!!s&&!s.brk);tab.classList.toggle('brk',!!s&&!!s.brk);tab.hidden=!!UI.open;p.hidden=!UI.open;
- if(UI.open){var a=document.activeElement,keep=a&&p.contains(a)&&a.id?a.id:'';p.innerHTML=!s?vIdle():view==='add'?vAdd():view==='early'?vEarly():view==='brk'?vBrk():view==='forgot'?vForgot():view==='len'?vLen():view==='end'?vEnd():view==='in'?vIn():view==='stale'?vStale():vRun();if(view==='add')exToggle();if(view==='early'&&s)earlySum();if(s&&view!=='add')tick();if(keep&&ID(keep)&&view==='add')try{ID(keep).focus()}catch(e){}}
+ if(UI.open){var a=document.activeElement,keep=a&&p.contains(a)&&a.id?a.id:'';p.innerHTML=!s?vIdle():view==='add'?vAdd():view==='early'?vEarly():view==='brk'?vBrk():view==='forgot'?vForgot():view==='len'?vLen():view==='rep'?vRep():view==='end'?vEnd():view==='in'?vIn():view==='stale'?vStale():vRun();if(view==='add')exToggle();if(view==='early'&&s)earlySum();if(s&&view!=='add')tick();if(keep&&ID(keep)&&view==='add')try{ID(keep).focus()}catch(e){}}
  if(s&&!tickId)tickId=setInterval(tick,1000);refreshOthers()}
 function exToggle(){var k=ID('sh-k'),x=ID('sh-ex');if(k&&x)x.hidden=k.value!=='EXTRA'}
 function onClick(e){var t=e.target.closest('button');if(!t)return;var a=t.dataset.a,id=t.dataset.id;if(!a)return;
@@ -4321,7 +4330,10 @@ function onClick(e){var t=e.target.closest('button');if(!t)return;var a=t.datase
  if(a==='m-now'){MN='';var m1=find(id);if(m1){if(S().brk){draw();return toast('End your break first')}if(startNow(m1))save()}draw();return}
  if(a==='m-later'){MN='';UB=bf();moveLater(id);save();draw();return}
  if(a==='m-skip'){MN='';UB=bf();skipToday(id);save();draw();return}
- if(a==='m-len'){MN='';LN=id;view='len';draw();return}
+ if(a==='m-rep'){MN='';RP=id;view='rep';draw();return}
+  if(a==='repgo')return repGo();
+  if(a==='repno'){RP='';view='main';draw();return}
+  if(a==='m-len'){MN='';LN=id;view='len';draw();return}
  if(a==='lensave')return lenSave();
  if(a==='lenno'){LN='';view='main';draw();return}}
 function onChange(e){var t=e.target,s=S();if(view==='early'&&earlyChange(t))return;
@@ -4330,7 +4342,6 @@ function onChange(e){var t=e.target,s=S();if(view==='early'&&earlyChange(t))retu
  if(t.id==='sh-bk'){B={kind:t.value,len:BKD[t.value]};draw();return}
  if(t.id==='sh-fk'){F={kind:t.value,a:(ID('sh-fa')||{}).value,b:(ID('sh-fb')||{}).value};draw();return}
  if(t.dataset.o){PF()[t.dataset.o]=t.checked?1:0;save();return}
- if(t.dataset.k&&s){var st=find(t.dataset.k);if(st){st.k=t.value;if(t.value){(db.shMap=db.shMap||{})[st.name.toLowerCase()]=t.value}save();draw()}return}
  if(t.dataset.cdm&&s){var st2=find(t.dataset.cdm);if(!st2)return;if(t.value==='custom'){cdc=true;draw();return}cdc=false;setCd(st2,t.value);save();draw();return}
  if(t.id==='sh-k'){exToggle();var f=ID('sh-pick').closest('div');ID('sh-pick').value='';delete ID('shPan').dataset.step;return}
  if(t.id==='sh-pick'){var v=t.value,n=ID('sh-n'),k=ID('sh-k'),pm=ID('sh-pm'),pan=ID('shPan');delete pan.dataset.step;if(!v)return;
@@ -4341,7 +4352,7 @@ function onChange(e){var t=e.target,s=S();if(view==='early'&&earlyChange(t))retu
 function addGo(when){var n=ID('sh-n').value.trim(),pm=Math.max(0,Math.round(parseFloat(String(ID('sh-pm').value||'').replace(',','.'))||0));if(!n)return toast('Type a name');
  var q=pend().filter(function(x){return x.name.toLowerCase()===n.toLowerCase()})[0];
  if(q&&when==='now'){if(S().brk){view='main';draw();return toast('End your break first')}if(pm)q.pm=pm;startNow(q);view='main';save();draw();return}
- var k=guess(n);addTask({name:n,k:k||'EXTRA',pm:pm,why:k?'':'Added during shift: '+n,av:k?'':0,where:when==='end'?'end':'now'});view='main';save();draw()}
+ var k=guess(n);addTask({name:n,k:k||'EXTRA',pm:pm,why:k?'':'Added during shift: '+n,av:k?'':0,where:when==='end'?'end':when==='next'?'next':'now'});view='main';save();draw()}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&view!=='main'&&UI.open){var p=ID('shPan');if(p&&p.contains(document.activeElement)){view='main';draw()}}});
 window.shDraw=function(){if(view==='main')draw()};
 window.shOpen=function(){UI.open=true;saveUI();draw()};
@@ -4604,5 +4615,253 @@ ${RP.per==='custom'?`<div class="row" style="margin-top:12px;gap:12px;flex-wrap:
 ${[['Excel workbook','One .xlsx with a Summary tab and a tab for each section you ticked. Totals use formulas, with filters and frozen headers.','rpExcel()','p'],['CSV files','A zip with one .csv per section plus a summary. Opens in any spreadsheet app.','rpCsvs()',''],['PDF summary','A printable report with key figures, breakdowns and tables. Choose Save as PDF in the print window.','rpPdf()',''],['HTML report','The same report as a web page file you can keep, open or print later.','rpHtml()','']].map(x=>`<div style="border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px"><b>${x[0]}</b><span class="mu" style="flex:1">${x[1]}</span><button class="btn ${x[3]}"${dis} onclick="${x[2]}">Download</button></div>`).join('')}</div>
 <div class="row" style="margin-top:16px;gap:8px;flex-wrap:wrap"><span class="mu">More:</span><button class="btn"${dis} onclick="rpJson()">JSON data</button><button class="btn"${dis} onclick="rpText()">Text summary</button><button class="btn"${dis} onclick="rpCopy()">Copy summary</button><button class="btn"${dis} onclick="rpShare()">Share or email workbook</button>${P.length===1?`<button class="btn" onclick="rpCsvs(1)">Single CSV</button>`:''}</div></div>`}
 
+
+(function(){const s=document.createElement('style');s.textContent=`
+@keyframes ofup{from{opacity:0;transform:translateY(10px)}}
+@keyframes ofring{from{stroke-dashoffset:264}}
+@keyframes ofmk{from{left:0}}
+.ofg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+@media(max-width:900px){.ofg{grid-template-columns:minmax(0,1fr)}}
+.ofc{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.05);margin-bottom:14px}
+.ofc h3{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.ofp .pkl{max-height:340px}.ofp .pkt{flex-wrap:nowrap}.ofp .pkt input{min-width:0;flex:1}.ofp .pkt select{width:auto;max-width:112px}
+.ofpills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ofpills button,.ofchip{border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:.18s}
+.ofpills button:hover,.ofchip:hover{border-color:var(--mu);transform:translateY(-1px)}
+.ofpills button.on,.ofchip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.ofchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.ofh{--c:var(--okt);border-radius:20px;padding:20px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--bd));background:color-mix(in srgb,var(--c) 9%,var(--cd));animation:ofup .5s cubic-bezier(.2,.8,.2,1)}
+.ofh.y{--c:var(--wat)}.ofh.r{--c:var(--ert)}
+.ofh .ofVd{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--c);margin-bottom:14px}
+.ofh .ofVi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--cd);font-size:13px}
+.ofh .ofT{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ofh .ofRing{width:104px;height:104px;flex:none}.ofh .ofRg{animation:ofring 1s cubic-bezier(.2,.8,.2,1)}
+.ofh .ofO{text-decoration:line-through;color:var(--mu);font-size:17px}
+.ofh .ofN{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--c)}
+.ofzb{position:relative;display:flex;height:12px;border-radius:8px;margin-top:20px;background:var(--in)}
+.ofzb .ofz{height:100%;opacity:.4}.ofzb .ofz:first-child{border-radius:8px 0 0 8px}.ofzb .ofz:nth-child(3){border-radius:0 8px 8px 0}
+.ofzb .ofz.r{background:var(--ert)}.ofzb .ofz.y{background:var(--wat)}.ofzb .ofz.g{background:var(--okt)}
+.ofzb .ofmk{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cd);border:4px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.25);animation:ofmk .9s cubic-bezier(.2,.8,.2,1);transition:left .5s}
+.ofzl{position:relative;height:16px;margin-top:8px;font-size:11px;color:var(--mu)}.ofzl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ofh .ofsm{margin-top:14px;font-size:14px;color:var(--mu)}
+.oftl{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ofbb{align-self:flex-start;max-width:82%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--hv);display:flex;flex-direction:column;gap:3px;animation:ofup .35s both}
+.ofbb.m{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--btn);color:var(--btnt)}.ofbb.m .mu{color:inherit;opacity:.7}
+.ofbb small{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}.ofbb b{font-size:19px}
+.ofa{display:flex;gap:8px;flex-wrap:wrap}.ofa input{flex:1;min-width:120px;font-size:20px;font-weight:700}
+.ofsteps{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ofst{flex:1;min-width:110px;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--cd)}.ofst b{font-size:19px}.ofst small{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.ofsteps .ofar{align-self:center;color:var(--mu)}
+.ofd summary{cursor:pointer;color:var(--mu);font-size:14px;margin-bottom:8px}
+input[type=range].ofs{width:100%;accent-color:var(--btn)}
+.ofr td,.ofr th{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.ofh,.ofbb,.ofRg,.ofmk{animation:none!important}}
+`;document.head.appendChild(s)})();
+NAV.splice(NAV.findIndex(n=>n[0]==='orders')+1,0,['offers',IC.marketing,'Offers']);
+FEATS.push(['offers','Offers','Max discount rules, liker offers, and offer rounds with accept, counter or decline']);
+NAV_GROUPS.forEach(g=>{if(g[0]==='Selling')g[1].splice(1,0,'offers')});
+const OF={tab:'offer',pl:'',cur:null,ls:[],pk:null,sh:null,only:false,q:'',sort:'name',pf:''},OFV={g:['ok','Accept'],y:['wa','Counter'],r:['er','Too low']},
+ofc=pl=>Object.assign({mx:30,lk:10},(db.ofc||{})[pl]),
+rd=x=>x>=10?Math.ceil(x-1e-9):Math.ceil(x*2-1e-9)/2,rdn=x=>x>=10?Math.round(x):Math.round(x*2)/2,
+ofPl=()=>OF.pl&&db.fees[OF.pl]?OF.pl:(OF.pl=Object.keys(db.fees)[0]||''),
+ofK=()=>[OF.pk==null?prCfg().pack:OF.pk,OF.sh==null?prCfg().ship:OF.sh],
+ofNewT=()=>({id:'OFR'+Date.now(),pl:ofPl(),skus:[],buyer:'',rounds:[],status:'Open',created:Date.now()}),
+ofVd=(c,x)=>x>=c.good-.004?'g':x>=c.lowest-.004?'y':'r',
+ofProfit=(c,x)=>x-fee(x,c.pl)-c.C-c.pk-c.sh,
+ofPct=(S,x)=>S>0?Math.max(0,(1-x/S)*100):0,
+ofP=n=>(Math.round(n*10)/10)+'%';
+function ofSet(k,v){const pl=ofPl();db.ofc=db.ofc||{};db.ofc[pl]=Object.assign(ofc(pl),{[k]:Math.min(95,Math.max(0,+v||0))});save();vOffers()}
+function ofCalc(pl,skus,pk,sh){
+ const ls=skus.map(lst).filter(Boolean),cf=ofc(pl),ln=ls.map(l=>({l:l.sku,q:1,p:l.price})),
+ S=ls.reduce((a,l)=>a+l.price,0),C=ls.reduce((a,l)=>a+lcost(l),0),bd=ls.length?autoDisc(ln,'',pl):{d:0,src:''},
+ B=Math.round((S-bd.d)*100)/100,r=prCalc(C,pl,pk,sh),tg=r.target?prUp(r.target):0,fl=r.floor?prUp(r.floor):0,
+ rm=prUp(ls.reduce((a,l)=>{const o=l.minOv&&+l.minOv[pl];return a+(o>0?o:l.price*(1-cf.mx/100))},0)),
+ rule=Math.min(rm,B),lowest=Math.max(rule,fl),good=Math.max(lowest,Math.min(B,Math.max(tg,prUp(B*(1-cf.lk/100)))));
+ return{ls,S,C,B,bd:bd.d,src:bd.src,tg,fl,lowest,good,lim:fl>rule?'profit floor':'max discount rule',pk,sh,pl}}
+function ofSug(c,x,last){
+ const hi=last!=null?last:c.B;
+ if(x>=c.good-.004)return{a:'Accept',v:x};
+ if(x>=c.lowest-.004){const v=Math.max(c.lowest,Math.min(hi,rd((x+hi)/2)));return v<=x+.004?{a:'Accept',v:x}:{a:'Counter',v}}
+ return{a:'Counter',v:last!=null?c.lowest:Math.max(c.lowest,Math.min(c.B,rd((c.lowest+c.B)/2))),low:1}}
+
+function ofHero(c,x,head,foot){
+ const S=c.S||1,v=ofVd(c,x),off=ofPct(c.S,x),pf=ofProfit(c,x),f=Math.min(1,off/50),mn=Math.max(0,Math.min(c.lowest,x)*.8),
+ pos=n=>Math.max(0,Math.min(100,(n-mn)/((S-mn)||1)*100)),a=pos(c.lowest),b=Math.max(a,pos(c.good)),m=pos(x);
+ return `<div class="ofh ${v}"><div class="ofVd">${head}</div><div class="ofT"><svg class="ofRing" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--in)" stroke-width="9"/><circle class="ofRg" cx="50" cy="50" r="42" fill="none" stroke="var(--c)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${264*(1-f)}" transform="rotate(-90 50 50)"/><text x="50" y="53" text-anchor="middle" font-size="21" font-weight="700" fill="var(--tx)">${off>0.05?'−'+ofP(off):'0%'}</text><text x="50" y="67" text-anchor="middle" font-size="9" fill="var(--mu)">OFF</text></svg><div><div class="ofO">${money(c.S)}</div><div class="ofN" data-cu="${x}">${money(x)}</div></div></div>
+ <div class="ofzb"><i class="ofz r" style="width:${a}%"></i><i class="ofz y" style="width:${b-a}%"></i><i class="ofz g" style="width:${100-b}%"></i><i class="ofmk" style="left:${m}%"></i></div>
+ <div class="ofzl"><span style="left:${a}%${a<12?';transform:none':a>88?';transform:translateX(-100%)':''}">Lowest ${money(c.lowest)}</span>${b-a>22&&b<85?`<span style="left:${b}%">Accept from ${money(c.good)}</span>`:''}</div>
+ <div class="ofsm">Customer saves <b style="color:var(--tx)">${money(c.S-x)}</b> · You make <b style="color:var(--tx)">${money(pf)}</b>${x>0?' ('+(pf/x*100).toFixed(0)+'% margin)':''}</div>${foot||''}</div>`}
+function ofAnim(){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu;if(rm)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);e.textContent=money(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+const ofPills=()=>`<div class="ofpills" id="ofpl">${Object.keys(db.fees).map(k=>`<button class="${k===ofPl()?'on':''}" onclick="ofPlat(this.dataset.p)" data-p="${esc(k)}">${esc(k)}</button>`).join('')}</div>`,
+ofPicker=(id,sel,cb)=>{const pl=ofPl();return `<div class="ofp">${pkInit(id,active(db.listings).filter(l=>!OF.only||!(l.platforms||[]).length||l.platforms.includes(pl)).map(l=>({k:l.sku,n:l.name,st:lstock(l),low:l.low||0,pr:l.price,c:l.created||0})),sel,{ph:'Search your listings…',cb})}<div class="ofchips" style="margin:10px 0 0"><button class="ofchip ${OF.only?'on':''}" onclick="OF.only=!OF.only;vOffers()">Only listed on ${esc(pl)}</button></div></div>`};
+function ofCopy(i){try{navigator.clipboard.writeText(window._ofm[i]).then(()=>toast('Message copied'),()=>toast('Could not copy'))}catch(e){toast('Could not copy')}}
+function ofPersist(){const t=OF.cur;if(!t||!t.rounds.length)return;const L=db.ofr=db.ofr||[];if(!L.includes(t))L.unshift(t);save()}
+function ofPlat(v){OF.pl=v;if(OF.cur)OF.cur.pl=v;ofPersist();if(OF.tab==='offer'||OF.tab==='likers'){$('#ofpl').outerHTML=ofPills();ofRes()}else vOffers()}
+function ofSync(){OF.cur.skus=[...PK.pkf.sel];ofPersist();ofRes()}
+function ofSyncL(){OF.ls=[...PK.pkk.sel];ofRes()}
+function ofKset(k,v){OF[k]=Math.max(0,+v||0);ofRes()}
+function ofFill(v){const e=$('#ofi');e.value=v;e.focus()}
+function ofAdd(by){const e=$('#ofi'),v=Math.round((+e.value||0)*100)/100;if(!(v>0))return toast('Enter an amount');OF.cur.rounds.push({by,amt:v});ofPersist();ofRes()}
+function ofUndo(){OF.cur.rounds.pop();ofPersist();ofRes()}
+function ofNew(){OF.cur=ofNewT();vOffers()}
+function ofOpen(id){const t=(db.ofr||[]).find(x=>x.id===id);if(t){OF.cur=t;OF.pl=t.pl;OF.tab='offer';vOffers()}}
+function ofOrder(){const t=OF.cur,x=t.rounds[t.rounds.length-1].amt,sk=t.skus.filter(lst);t.status='Accepted';ofPersist();location.hash='#orders';
+ setTimeout(()=>{newOrder();try{PK.pko.sel=new Set(sk);pkL('pko');$('#o_p').value=t.pl;$('#o_c').value=t.buyer||'';$('#o_of').value=x;osum()}catch(e){toast('Order form opened. Enter '+money(x)+' as the accepted offer.')}},150)}
+function ofLk(v){const pl=ofPl();db.ofc=db.ofc||{};db.ofc[pl]=Object.assign(ofc(pl),{lk:+v});$('#ofll').textContent=v+'%';ofRes()}
+function ofRes(){if($('#ofr'))(OF.tab==='likers'?ofResL:ofResO)();ofAnim()}
+function ofResO(){
+ const e=$('#ofr'),t=OF.cur,[pk,sh]=ofK(),sk=t.skus.filter(lst);
+ if(!sk.length){e.innerHTML=`<div class="ofc"><b style="font-size:17px">Pick what the buyer wants</b><div class="mu" style="margin-top:6px">Search and tick items on the left. Tick more than one for a bundle and your ${esc(t.pl)} bundle deal is applied for you.</div></div>`;return}
+ const c=ofCalc(t.pl,sk,pk,sh),R=t.rounds,last=R[R.length-1],lastM=[...R].reverse().find(r=>r.by==='m'),bl=last&&last.by==='b',s=bl?ofSug(c,last.amt,lastM?lastM.amt:null):null,x=last?last.amt:c.B;
+ const head=!last?`<span class="ofVi">★</span>Your asking price${c.bd>0?' with bundle deal':''}`:bl?(s.a==='Accept'?`<span class="ofVi">✓</span>Accept ${money(s.v)}`:`<span class="ofVi">⇄</span>Counter at ${money(s.v)}${ofVd(c,x)==='r'?' (or decline)':''}`):`<span class="ofVi">↗</span>Your counter, waiting on the buyer`;
+ const tl=R.length?`<div class="oftl">${R.map((r,i)=>{const v=ofVd(c,r.amt);return `<div class="ofbb ${r.by}" style="animation-delay:${i*50}ms"><small>${r.by==='b'?'Buyer offered':'You countered'}</small><b>${money(r.amt)}</b><span class="mu">−${ofP(ofPct(c.S,r.amt))} · you make ${money(ofProfit(c,r.amt))}</span><span class="b ${OFV[v][0]}" style="align-self:flex-start">${OFV[v][1]}</span></div>`}).join('')}</div>`:'';
+ const chips=bl?`<button class="ofchip" onclick="ofFill(${s.v})">Suggested ${money(s.v)}</button><button class="ofchip" onclick="ofFill(${c.lowest})">Lowest ${money(c.lowest)}</button><button class="ofchip" onclick="ofFill(${c.B})">Asking ${money(c.B)}</button>`:[10,15,20,25,30].map(p=>`<button class="ofchip" onclick="ofFill(${rd(c.S*(1-p/100))})">−${p}%</button>`).join('');
+ const act=`<div class="ofa"><input id="ofi" type="number" step="any" min="0" ${bl?`value="${s.v}"`:`placeholder="${last?'Buyer\'s new offer':'What did they offer?'}"`} onkeydown="if(event.key==='Enter')ofAdd('${bl?'m':'b'}')"><button class="btn ${bl&&s.a!=='Accept'?'p':bl?'':'p'}" onclick="ofAdd('${bl?'m':'b'}')">${bl?'Send counter':'Add offer'}</button></div><div class="ofchips">${chips}</div><div class="row">${bl?`<button class="btn ${s.a==='Accept'?'p':''}" onclick="ofOrder()">Accept ${money(x)} · make order</button>`:last?`<button class="btn" onclick="ofOrder()">They accepted ${money(x)} · make order</button>`:''}${last?'<button class="btn ib" onclick="ofUndo()">Undo last</button>':''}</div>`;
+ e.innerHTML=ofHero(c,x,head)+`<div class="ofc"><h3>Negotiation</h3>${tl}${act}</div><div class="ofc"><details class="ofd"><summary>See the numbers</summary>${kv([['List total',money(c.S)],c.bd>0?['Bundle deal','−'+money(c.bd)]:null,['Asking price',money(c.B)],['Lowest you accept',`${money(c.lowest)} <span class="mu">(${ofP(ofPct(c.S,c.lowest))} off, limited by ${c.lim})</span>`],['Costs',money(c.C)+' + packaging '+money(c.pk)+' + shipping '+money(c.sh)]])}</details><div class="row" style="margin-top:10px"><span class="mu">Status</span><select onchange="OF.cur.status=this.value;ofPersist()">${['Open','Accepted','Declined','Expired'].map(z=>`<option ${z===t.status?'selected':''}>${z}</option>`).join('')}</select><button class="btn" onclick="ofNew()">Start a new offer</button></div></div>`}
+function ofResL(){
+ const e=$('#ofr'),pl=ofPl(),[pk,sh]=ofK(),cf=ofc(pl);window._ofm=[];const ls=OF.ls.filter(lst);
+ if(!ls.length){e.innerHTML=`<div class="ofc"><b style="font-size:17px">Pick items to send liker offers on</b><div class="mu" style="margin-top:6px">You will see the price, the % off, and a message to copy.</div></div>`;return}
+ e.innerHTML=ls.map(k=>{const l=lst(k),c=ofCalc(pl,[k],pk,sh),raw=l.price*(1-cf.lk/100),lk=Math.min(l.price,Math.max(c.lowest,rdn(raw))),fu=Math.max(c.lowest,rdn((lk+c.lowest)/2)),
+  rows=[['Liker offer',lk],['Follow-up',fu],['Your lowest',c.lowest]],i=window._ofm.push(`Hi! Thanks for liking my ${l.name}. I can offer it to you for ${money(lk)} (${ofP(ofPct(l.price,lk))} off ${money(l.price)}). Let me know if you'd like it!`)-1;
+  return `<div class="ofc"><b style="font-size:16px">${esc(l.name)}</b><div style="margin-top:12px">${ofHero(c,lk,'<span class="ofVi">♥</span>Offer to likers')}</div>${raw<c.lowest-.004?`<div class="warn" style="margin-bottom:12px">${cf.lk}% off would be under your lowest price, so it was raised to ${money(lk)}.</div>`:''}
+  <h3>If they do not bite</h3><div class="ofsteps">${rows.map((r,j)=>{const v=ofVd(c,r[1]);return `<div class="ofst"><small>${r[0]}</small><b>${money(r[1])}</b><span class="mu">−${ofP(ofPct(l.price,r[1]))} · you make ${money(ofProfit(c,r[1]))}</span><span class="b ${OFV[v][0]}" style="align-self:flex-start">${OFV[v][1]}</span></div>${j<2?'<span class="ofar">→</span>':''}`}).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="ofCopy(${i})">Copy message to likers</button></div></div>`}).join('')}
+function ofTabOffer(){
+ const t=OF.cur,[pk,sh]=ofK(),L=db.ofr||[],SC={Open:'in',Accepted:'ok',Declined:'er',Expired:'wa'};
+ return `<div class="ofg"><div><div class="ofc"><h3>1 · Platform</h3>${ofPills()}<h3>2 · What does the buyer want?</h3>${ofPicker('pkf',t.skus,ofSync)}</div><div class="ofc"><details class="ofd"><summary>Buyer and costs</summary><div class="two"><div><span class="fl">Buyer (optional)</span><input style="width:100%" value="${esc(t.buyer)}" onchange="OF.cur.buyer=this.value;ofPersist()"></div><div><span class="fl">Packaging</span><input type="number" step="any" min="0" style="width:100%" value="${pk}" onchange="ofKset('pk',this.value)"></div></div><span class="fl" style="margin-top:10px">Shipping you pay</span><input type="number" step="any" min="0" style="width:100%" value="${sh}" onchange="ofKset('sh',this.value)"></details></div></div><div id="ofr"></div></div>
+ ${L.length?`<div class="ofc"><h3>Saved offers</h3><div class="ov"><table><tr><th>Buyer</th><th>Platform</th><th>Items</th><th>Latest</th><th>Status</th><th></th></tr>${L.slice(0,25).map(o=>`<tr><td>${esc(o.buyer||'Buyer')}</td><td>${esc(o.pl)}</td><td>${o.skus.length}</td><td>${money(o.rounds[o.rounds.length-1].amt)}</td><td><span class="b ${SC[o.status]||'in'}">${o.status}</span></td><td><button class="btn ib" onclick="ofOpen('${o.id}')">Open</button></td></tr>`).join('')}</table></div></div>`:''}`}
+function ofTabLikers(){
+ const cf=ofc(ofPl());
+ return `<div class="ofg"><div><div class="ofc"><h3>Platform</h3>${ofPills()}<h3>Discount for likers: <span id="ofll" style="color:var(--tx)">${cf.lk}%</span></h3><input class="ofs" type="range" min="0" max="${cf.mx}" step="1" value="${Math.min(cf.lk,cf.mx)}" oninput="ofLk(this.value)" onchange="save()"><div class="mu" style="font-size:13px;margin-top:6px">Start small. Your max discount is ${cf.mx}%, saved for real offers. Likers are never sent a price below your lowest. This also sets your green zone: offers this close to asking get accepted on the spot.</div></div><div class="ofc"><h3>Items to send liker offers on</h3>${ofPicker('pkk',OF.ls,ofSyncL)}</div></div><div id="ofr"></div></div>`}
+function ofMin(k,v){const l=lst(k),pl=ofPl();l.minOv=l.minOv||{};if(+v>0)l.minOv[pl]=+v;else delete l.minOv[pl];save();ofTbl()}
+function ofTbl(){
+ const pl=ofPl(),[pk,sh]=ofK(),cf=ofc(pl),q=OF.q.toLowerCase();
+ let R=active(db.listings).filter(l=>(l.name+' '+l.sku).toLowerCase().includes(q)).map(l=>{const c=ofCalc(pl,[l.sku],pk,sh),v=!lcost(l)?'n':l.price<c.fl-.004?'r':c.lowest>=c.tg-.004?'g':'y';return{l,c,v,lk:Math.max(c.lowest,rdn(l.price*(1-cf.lk/100))),mk:ofProfit(c,c.lowest)}}).filter(r=>!OF.pf||r.v===OF.pf);
+ R.sort({name:(a,b)=>a.l.name.localeCompare(b.l.name),price:(a,b)=>b.l.price-a.l.price,low:(a,b)=>a.c.lowest-b.c.lowest,mk:(a,b)=>a.mk-b.mk}[OF.sort]);
+ $('#oft').innerHTML=`<div class="ov"><table class="ofr"><tr><th>Listing</th><th>List</th><th>Liker offer</th><th>Lowest accept</th><th>You make at lowest</th><th>Your own min</th><th></th></tr>${R.map(r=>{const l=r.l,ov=l.minOv&&l.minOv[pl];return `<tr><td>${esc(l.name)}</td><td>${money(l.price)}</td><td>${money(r.lk)} <span class="mu">(−${ofP(ofPct(l.price,r.lk))})</span></td><td><b>${money(r.c.lowest)}</b> <span class="mu">(−${ofP(ofPct(l.price,r.c.lowest))})</span></td><td>${money(r.mk)}</td><td><input type="number" step="any" min="0" style="width:90px" placeholder="auto" value="${ov||''}" onchange="ofMin('${l.sku}',this.value)"></td><td>${r.v==='n'?'<span class="b in">No cost</span>':`<span class="b ${OFV[r.v][0]}">${r.v==='g'?'Safe':r.v==='y'?'Thin':'Loss'}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="mu">No matches</td></tr>'}</table></div>`}
+function ofTabPrices(){
+ const cf=ofc(ofPl());
+ return `<div class="ofc"><h3>Platform</h3>${ofPills()}<div class="mu" style="font-size:13px">Lowest = the higher of (list − ${cf.mx}%) and your profit floor, unless you set your own. Safe: keeps your target margin. Thin: under target margin, above floor. Loss: list price is under your floor.</div><div class="row" style="margin-top:12px"><input type="search" placeholder="Search listings" value="${esc(OF.q)}" oninput="OF.q=this.value;ofTbl()" style="flex:1;min-width:160px"><select onchange="OF.pf=this.value;ofTbl()"><option value="">All</option><option value="g" ${OF.pf==='g'?'selected':''}>Safe</option><option value="y" ${OF.pf==='y'?'selected':''}>Thin</option><option value="r" ${OF.pf==='r'?'selected':''}>Loss</option></select><select onchange="OF.sort=this.value;ofTbl()">${[['name','A to Z'],['price','Highest price'],['low','Lowest accept'],['mk','Least profit']].map(o=>`<option value="${o[0]}" ${OF.sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div></div><div class="ofc" id="oft"></div>`}
+function ofTabRules(){
+ return `<div class="ofc"><h3>Offer rules per platform</h3><div class="mu" style="font-size:13px;margin-bottom:4px">Max discount is the most you will take off list price. Liker discount is what you send people who liked an item but did not offer. Your profit floor from Settings > Pricing always wins.</div>
+ ${Object.keys(db.fees).map(k=>{const c=ofc(k);return `<div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)"><b style="flex:1;min-width:90px">${esc(k)}</b>Max discount % <input type="number" step="any" min="0" max="95" style="width:80px" value="${c.mx}" onchange="OF.pl='${esc(k)}';ofSet('mx',this.value)">Liker % <input type="number" step="any" min="0" max="95" style="width:80px" value="${c.lk}" onchange="OF.pl='${esc(k)}';ofSet('lk',this.value)">${c.lk>c.mx?'<span class="b er">Liker % is above max</span>':''}</div>`}).join('')}</div>`}
+function vOffers(){
+ if(!OF.cur)OF.cur=ofNewT();if(!db.fees[OF.cur.pl])OF.cur.pl=ofPl();
+ const T=[['offer','Offers'],['likers','Likers'],['prices','Price table'],['rules','Rules']];
+ $('#main').innerHTML=`<h1>Offers</h1><div class="seg wr" style="margin-bottom:14px">${T.map(x=>`<button class="${OF.tab===x[0]?'on':''}" onclick="OF.tab='${x[0]}';vOffers()">${x[1]}</button>`).join('')}</div>${({offer:ofTabOffer,likers:ofTabLikers,prices:ofTabPrices,rules:ofTabRules})[OF.tab]()}`;
+ if(OF.tab==='offer'){pkL('pkf');ofRes()}else if(OF.tab==='likers'){pkL('pkk');ofRes()}else if(OF.tab==='prices')ofTbl()}
+
+/* ---------- Directory: your own links and notes, grouped like Notion ---------- */
+IC.directory=ic('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M10 8h5"/>');
+NAV.splice(NAV.findIndex(n=>n[0]==='notes')+1,0,['directory',IC.directory,'Directory']);
+FEATS.push(['directory','Directory','Your own links and notes, grouped like Notion']);
+NAV_GROUPS.forEach(g=>{if(g[0]==='Planner')g[1].push('directory')});
+HELP.directory={n:'Directory',what:'A place for every link and note you want close by: Gmail, Etsy, Mercari, shipping sites, supplier pages, anything. Put links into groups you make yourself, the way Notion pages are grouped.',
+ when:'When you are tired of searching for the same sites, or want a note beside a link, like which login to use or what the site is for.',
+ steps:['Press New group and name it, for example Selling sites. A subtitle and an emoji icon are optional.','Press Add link, type a title, paste the link, and pick the group. You can also add a subtitle and notes. The link is optional, so a title with notes works as a plain note.','Click a title to open that link in a new tab. Press Edit to change it, move it earlier or later, or delete it.','Press the star on a link to pin it. Pinned links also show in a Pinned card at the top.','Use the arrows on a group to reorder groups. Click a group name to fold it closed or open.','Use Search to find a link, a note or a group. Switch between Cards and List at the top.'],
+ ex:[['Selling sites','A group named Selling sites with Etsy, Mercari, Vinted, eBay and Depop. Each has a subtitle like Handmade jewelry and a note with what to check daily.'],['Accounts','A group named Email with Gmail and a note saying which address is used for the business.']],
+ tips:['Everything is saved on this device with the rest of your data, so it is included in your backups.','Do not store passwords in notes. Use a password manager for those.','If you leave off https://, the app adds it for you.','Deleting a link or group shows an Undo button for a few seconds.']};
+const dirD=()=>{const d=db.dir||(db.dir={g:[],v:'cards'});if(!Array.isArray(d.g))d.g=[];d.g.forEach(g=>{if(!Array.isArray(g.items))g.items=[]});return d};
+const DR={q:''};
+const drIcon=s=>Array.from(String(s||'').trim()).slice(0,2).join('');
+function drUrl(u){u=String(u||'').trim();if(!u)return'';if(/^(https?:|mailto:|tel:)/i.test(u))return u;if(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(u))return null;return'https://'+u.replace(/^\/+/,'')}
+function drHost(u){try{const x=new URL(u);return(x.protocol==='mailto:'||x.protocol==='tel:')?x.pathname:x.hostname.replace(/^www\./,'')}catch(e){return''}}
+function drFind(id){for(const g of dirD().g){const i=g.items.findIndex(x=>x.id===id);if(i>=0)return{g,i,it:g.items[i]}}return null}
+const drMatch=(it,g,q)=>!q||[it.t,it.s,it.n,it.u,g.n,g.s].join(' ').toLowerCase().includes(q);
+function drItemH(it){
+ const ic=it.i?esc(it.i):esc((it.t||'?').trim().charAt(0).toUpperCase()||'?'),host=it.u?drHost(it.u):'',
+  ttl=it.u?`<a class="dr-t" href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t)}</a>`:`<span class="dr-t">${esc(it.t)}</span>`;
+ return `<div class="dr-i"><span class="dr-ic${it.i?' em':''}">${ic}</span><div class="dr-m">${ttl}${it.s?`<div class="dr-s">${esc(it.s)}</div>`:''}${host?`<div class="dr-h">${esc(host)}</div>`:''}${it.n?`<div class="dr-n" title="Click to show more or less" onclick="this.classList.toggle('x')">${esc(it.n)}</div>`:''}</div><div class="dr-a"><button class="btn ib" title="${it.p?'Unpin':'Pin to top'}" aria-label="${it.p?'Unpin':'Pin to top'}" onclick="drPin('${it.id}')">${it.p?'★':'☆'}</button><button class="btn ib" onclick="drItemForm('${it.id}')">Edit</button></div></div>`}
+function drBody(){
+ const D=dirD(),q=DR.q.trim().toLowerCase(),cl=D.v==='list'?'dr-list':'dr-grid';
+ if(!D.g.length)return `<div class="card pad"><b>Nothing here yet</b><p class="mu">Make a group, then add your links to it. Or start with a ready-made set (Email, Selling sites, Shipping) and change it however you like.</p><div class="row"><button class="btn p" onclick="drGroupForm('')">New group</button><button class="btn" onclick="drStarter()">Add a starter set</button></div></div>`;
+ let h='',shown=0;const pin=[];
+ D.g.forEach(g=>g.items.forEach(it=>{if(it.p&&drMatch(it,g,q))pin.push(it)}));
+ if(pin.length){shown++;h+=`<div class="card dr-g"><div class="dr-gh"><span class="dr-gi">★</span><div class="dr-gm"><span class="dr-gt">Pinned</span></div><span class="b in">${pin.length}</span></div><div class="${cl}">${pin.map(drItemH).join('')}</div></div>`}
+ D.g.forEach((g,gi)=>{
+  const its=g.items.filter(it=>drMatch(it,g,q));
+  if(q&&!its.length&&!((g.n||'')+' '+(g.s||'')).toLowerCase().includes(q))return;
+  shown++;const open=q?true:!g.c;
+  h+=`<div class="card dr-g"><div class="dr-gh"><button class="dr-tg" aria-expanded="${open}" aria-label="${open?'Fold':'Open'} ${esc(g.n)}" onclick="drTog('${g.id}')">${open?'▾':'▸'}</button>${g.i?`<span class="dr-gi">${esc(g.i)}</span>`:''}<div class="dr-gm" onclick="drTog('${g.id}')" style="cursor:pointer"><span class="dr-gt">${esc(g.n)}</span>${g.s?`<span class="dr-gs">${esc(g.s)}</span>`:''}</div><span class="b in">${g.items.length}</span><div class="dr-a"><button class="btn ib" onclick="drItemForm('','${g.id}')">+ Link</button>${q?'':`<button class="btn ib" ${gi?'':'disabled'} title="Move group up" aria-label="Move group up" onclick="drMoveG('${g.id}',-1)">↑</button><button class="btn ib" ${gi<D.g.length-1?'':'disabled'} title="Move group down" aria-label="Move group down" onclick="drMoveG('${g.id}',1)">↓</button>`}<button class="btn ib" onclick="drGroupForm('${g.id}')">Edit</button></div></div>${open?(its.length?`<div class="${cl}">${its.map(drItemH).join('')}</div>`:`<div class="pad mu" style="padding-top:4px">No links in this group yet.</div>`):''}</div>`});
+ if(!shown)h=`<div class="card pad mu">Nothing matches "${esc(DR.q)}".</div>`;
+ return h}
+function vDirectory(){
+ const D=dirD(),anyOpen=D.g.some(g=>!g.c);
+ $('#main').innerHTML=`<h1>Directory</h1><p class="mu" style="margin:-12px 0 20px;max-width:720px">Keep every link you use in one place. Make groups, add a title, a subtitle and notes, and open anything in one click.</p>
+<div class="row dr-bar"><input id="drq" type="search" placeholder="Search links, notes and groups" value="${esc(DR.q)}" oninput="drQ(this.value)" style="flex:1;min-width:180px"><button class="btn p" onclick="drItemForm('')">Add link</button><button class="btn" onclick="drGroupForm('')">New group</button><span class="seg"><button class="${D.v==='list'?'':'on'}" onclick="drView('cards')">Cards</button><button class="${D.v==='list'?'on':''}" onclick="drView('list')">List</button></span>${D.g.length>1?`<button class="btn" onclick="drAllTog(${anyOpen})">${anyOpen?'Fold all':'Open all'}</button>`:''}</div>
+<div id="drb">${drBody()}</div>`}
+const drR=()=>keepScroll(vDirectory);
+function drQ(v){DR.q=v;const e=$('#drb');if(e)e.innerHTML=drBody()}
+function drView(v){dirD().v=v;save();drR()}
+function drTog(id){const g=dirD().g.find(x=>x.id===id);if(g){g.c=!g.c;save();drR()}}
+function drAllTog(c){dirD().g.forEach(g=>g.c=!!c);save();drR()}
+function drPin(id){const f=drFind(id);if(f){f.it.p=!f.it.p;save();drR()}}
+function drMoveI(id,d){const f=drFind(id);if(!f)return;const j=f.i+d,a=f.g.items;if(j<0||j>=a.length)return;[a[f.i],a[j]]=[a[j],a[f.i]];save();drR()}
+function drMoveG(id,d){const a=dirD().g,i=a.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();drR()}
+function drItemForm(id,gid){
+ const D=dirD(),f=id?drFind(id):null,it=f?f.it:{},cur=f?f.g.id:(gid&&D.g.some(g=>g.id===gid)?gid:(D.g[0]?D.g[0].id:'__new'));
+ window._dr={id:id||''};
+ openM(`<h2>${f?'Edit link':'Add link'}</h2>
+<label>Title</label><input id="d_t" value="${esc(it.t||'')}" placeholder="Gmail" onkeydown="if(event.key==='Enter')drSaveItem()">
+<label>Link (optional)</label><input id="d_u" value="${esc(it.u||'')}" placeholder="mail.google.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')drSaveItem()">
+<label>Subtitle (optional)</label><input id="d_s" value="${esc(it.s||'')}" placeholder="Business email" onkeydown="if(event.key==='Enter')drSaveItem()">
+<label>Notes (optional)</label><textarea id="d_n" rows="4" style="width:100%;box-sizing:border-box;resize:vertical" placeholder="Anything you want to remember about this link">${esc(it.n||'')}</textarea>
+<div class="two"><div><label>Group</label><select id="d_g" onchange="$('#d_gnw').hidden=this.value!=='__new'">${D.g.map(g=>`<option value="${g.id}" ${g.id===cur?'selected':''}>${esc(g.n)}</option>`).join('')}<option value="__new" ${cur==='__new'?'selected':''}>+ New group…</option></select></div><div><label>Icon (optional emoji)</label><input id="d_i" value="${esc(it.i||'')}" placeholder="📧" maxlength="4"></div></div>
+<div id="d_gnw" ${cur==='__new'?'':'hidden'}><label>New group name</label><input id="d_gn" placeholder="Selling sites"></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:16px"><input id="d_p" type="checkbox" style="width:auto" ${it.p?'checked':''}> Pin to the top</label>
+<div class="row" style="margin-top:20px"><button class="btn p" onclick="drSaveItem()">Save</button><button class="btn" onclick="closeM()">Cancel</button>${f?`<button class="btn" title="Move earlier in its group" onclick="drMoveI(window._dr.id,-1);closeM()">← Earlier</button><button class="btn" title="Move later in its group" onclick="drMoveI(window._dr.id,1);closeM()">Later →</button><button class="btn d" onclick="drDelItem()">Delete</button>`:''}</div>`);
+ if(!f)setTimeout(()=>{const e=$('#d_t');if(e)e.focus()},60)}
+function drSaveItem(){
+ const D=dirD(),id=(window._dr||{}).id,v=s=>($('#'+s)||{}).value||'';
+ const u=drUrl(v('d_u'));if(u===null)return toast('That link type is not allowed. Use a web address, mailto: or tel:');
+ let t=v('d_t').trim();if(!t&&u)t=drHost(u);if(!t)return toast('Add a title or a link');
+ let gid=v('d_g');
+ if(gid==='__new'||!D.g.some(g=>g.id===gid)){const g={id:uid(),n:v('d_gn').trim()||'General',s:'',i:'',c:false,items:[]};D.g.push(g);gid=g.id}
+ const tg=D.g.find(x=>x.id===gid),rec={t,u,s:v('d_s').trim(),n:v('d_n').trim(),i:drIcon(v('d_i')),p:!!($('#d_p')||{}).checked};
+ if(id){const f=drFind(id);if(f){Object.assign(f.it,rec);if(f.g.id!==gid){f.g.items.splice(f.i,1);tg.items.push(f.it)}}}
+ else tg.items.push(Object.assign({id:uid()},rec));
+ tg.c=false;save();closeM();drR();toast(id?'Link saved':'Link added')}
+function drDelItem(){const f=drFind((window._dr||{}).id);if(!f)return;const b=JSON.stringify(db);f.g.items.splice(f.i,1);save();closeM();drR();toast('Link deleted',b)}
+function drGroupForm(id){
+ const g=id?dirD().g.find(x=>x.id===id):null;window._dr={gid:id||''};
+ openM(`<h2>${g?'Edit group':'New group'}</h2>
+<label>Group name</label><input id="g_n" value="${esc(g?g.n:'')}" placeholder="Selling sites" onkeydown="if(event.key==='Enter')drSaveGroup()">
+<label>Subtitle (optional)</label><input id="g_s" value="${esc(g?g.s||'':'')}" placeholder="Where I list and sell" onkeydown="if(event.key==='Enter')drSaveGroup()">
+<label>Icon (optional emoji)</label><input id="g_i" value="${esc(g?g.i||'':'')}" placeholder="🛍️" maxlength="4">
+${g&&g.items.length?`<p class="mu" style="margin:14px 0 0;font-size:13px">Deleting this group also deletes the ${g.items.length} link${g.items.length===1?'':'s'} inside it. You can undo right after.</p>`:''}
+<div class="row" style="margin-top:20px"><button class="btn p" onclick="drSaveGroup()">Save</button><button class="btn" onclick="closeM()">Cancel</button>${g?`<button class="btn d" onclick="drDelGroup()">Delete group</button>`:''}</div>`);
+ if(!g)setTimeout(()=>{const e=$('#g_n');if(e)e.focus()},60)}
+function drSaveGroup(){
+ const D=dirD(),id=(window._dr||{}).gid,v=s=>($('#'+s)||{}).value||'',n=v('g_n').trim();
+ if(!n)return toast('Give the group a name');
+ const rec={n,s:v('g_s').trim(),i:drIcon(v('g_i'))};
+ if(id){const g=D.g.find(x=>x.id===id);if(g)Object.assign(g,rec)}else D.g.push(Object.assign({id:uid(),c:false,items:[]},rec));
+ save();closeM();drR();toast(id?'Group saved':'Group added')}
+function drDelGroup(){const D=dirD(),id=(window._dr||{}).gid,i=D.g.findIndex(x=>x.id===id);if(i<0)return;const b=JSON.stringify(db);D.g.splice(i,1);save();closeM();drR();toast('Group deleted',b)}
+function drStarter(){
+ const D=dirD(),S=[['📧','Email and accounts','Where I sign in',[['Gmail','https://mail.google.com'],['Google Drive','https://drive.google.com']]],['🛍️','Selling sites','Where I list and sell',[['Etsy','https://www.etsy.com'],['Mercari','https://www.mercari.com'],['Vinted','https://www.vinted.com'],['eBay','https://www.ebay.com'],['Depop','https://www.depop.com']]],['📦','Shipping','Labels and tracking',[['USPS','https://www.usps.com'],['Pirate Ship','https://www.pirateship.com']]]];
+ S.forEach(([i,n,s,L])=>D.g.push({id:uid(),n,s,i,c:false,items:L.map(([t,u])=>({id:uid(),t,u,s:'',n:'',i:'',p:false}))}));
+ save();drR();toast('Starter set added')}
+(function(){const s=document.createElement('style');s.textContent=`
+.dr-bar{margin-bottom:18px}.dr-g{margin-bottom:16px}
+.dr-gh{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.dr-tg{border:0;background:none;color:var(--mu);cursor:pointer;font-size:15px;width:26px;min-height:28px;padding:0;border-radius:6px}.dr-tg:hover{background:var(--hv)}
+.dr-gm{flex:1;min-width:140px;display:flex;flex-direction:column;gap:1px}
+.dr-gt{font-weight:600;font-size:16px;overflow-wrap:anywhere}.dr-gs{color:var(--mu);font-size:13px;overflow-wrap:anywhere}.dr-gi{font-size:20px;line-height:1}
+.dr-a{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:4px 16px 16px}
+.dr-list{display:flex;flex-direction:column;padding:0 16px 8px}
+.dr-i{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);transition:border-color .15s}.dr-i:hover{border-color:var(--mu)}
+.dr-list .dr-i{border:0;border-top:1px solid var(--bd);border-radius:0;padding:12px 0}.dr-list .dr-i:hover{border-top-color:var(--bd)}
+.dr-ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--in);color:var(--int);display:flex;align-items:center;justify-content:center;font-weight:700}.dr-ic.em{font-size:20px;background:var(--hv)}
+.dr-m{flex:1;min-width:0}
+.dr-t{font-weight:600;color:var(--tx);text-decoration:none;overflow-wrap:anywhere;display:block}a.dr-t:hover{text-decoration:underline}
+.dr-s{color:var(--mu);font-size:13.5px;overflow-wrap:anywhere}.dr-h{color:var(--mu);font-size:12px;opacity:.85;overflow-wrap:anywhere}
+.dr-n{margin-top:6px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;background:var(--hv);border-radius:8px;padding:6px 8px}.dr-n.x{display:block;-webkit-line-clamp:unset}
+.dr-i .dr-a{flex:none;flex-direction:column;gap:4px;margin-left:0}
+@media(max-width:700px){.dr-grid{grid-template-columns:1fr}}`;document.head.appendChild(s)})();
+
+/* Reports, Offers and Directory add their menu entries in late script blocks, after the first render(). Draw once more so the menu is complete on first load. */
+render();
 </script>
 </body></html>
